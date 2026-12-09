@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hörbuch-Adventskalender – Rückblick & Ausblick</title>
+
+  <!-- Tailwind CSS für modernes, responsives Layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Typografie: Lora (literarische Überschriften), Inter (klare UI) & Oswald (Condensed für Die drei ???) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+            condensed: ['Oswald', 'Impact', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FCFBF9',
+              100: '#F7F3EC',
+              200: '#EFE8DC',
+              300: '#E2D6C3',
+            },
+            pine: {
+              700: '#274C3A',
+              800: '#1D3B2D',
+              900: '#13291F',
+            },
+            gold: {
+              300: '#E5C98B',
+              400: '#CFA855',
+              500: '#B58932',
+              600: '#946D22',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Ruhiger, dezent weihnachtlicher Hintergrund */
+    body {
+      background-color: #F7F3EC;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(181, 137, 50, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(29, 59, 45, 0.07), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(181, 137, 50, 0.06), transparent 50%);
+      color: #1F2421;
+      overflow-x: hidden;
+    }
+
+    /* Dezente, ruhige Schneeflocken / Lichtpunkte im Hintergrund */
+    .snowflake {
+      position: fixed;
+      top: -12px;
+      border-radius: 9999px;
+      background: rgba(181, 137, 50, 0.25);
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10px) translateX(0px);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      85% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(105vh) translateX(18px);
+        opacity: 0;
+      }
+    }
+
+    /* Sanftes Einblenden */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.45s ease-out forwards;
+    }
+
+    /* Dezente Scrollbar im Pop-up */
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: #F7F3EC;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: #D6C7B2;
+      border-radius: 9999px;
+    }
+
+    /* Audio-Player optisch harmonisieren */
+    audio {
+      height: 40px;
+      border-radius: 9999px;
+    }
+
+    audio.audio-dark {
+      color-scheme: dark;
+    }
+
+    audio.audio-light {
+      color-scheme: light;
+    }
+
+    /* ===================================================================== */
+    /* DYNAMISCHE SCROLL-SOG-ANIMATION (OBEN EINSIEHEN / UNTEN ZIEHEN)        */
+    /* ===================================================================== */
+    .timeline-suction-card {
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .scroll-vortex-top,
+    .scroll-vortex-bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      z-index: 30;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .scroll-vortex-top {
+      top: 0;
+      height: 76px;
+      background: radial-gradient(
+        ellipse 75% 100% at 50% 0%,
+        rgba(29, 59, 45, 0.22) 0%,
+        rgba(181, 137, 50, 0.1) 45%,
+        transparent 100%
+      );
+      opacity: var(--vortex-top-opacity, 0.3);
+      transform: scaleY(var(--vortex-top-scale, 1));
+      transform-origin: top center;
+    }
+
+    .scroll-vortex-bottom {
+      bottom: 0;
+      height: 84px;
+      background: radial-gradient(
+        ellipse 75% 100% at 50% 100%,
+        rgba(181, 137, 50, 0.22) 0%,
+        rgba(29, 59, 45, 0.12) 48%,
+        transparent 100%
+      );
+      opacity: var(--vortex-bottom-opacity, 0.3);
+      transform: scaleY(var(--vortex-bottom-scale, 1));
+      transform-origin: bottom center;
+    }
+
+    /* Ikonische vertikal gestreckte Typografie für Die drei ??? */
+    .ddf-question-marks {
+      font-family: 'Oswald', Impact, sans-serif;
+      transform: scaleY(1.26);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    /* ===================================================================== */
+    /* GLAS-KEYPAD & ÜBERGANGS-ANIMATIONEN (PIN-EINGABE & ZEITSTRAHL-EINZUG) */
+    /* ===================================================================== */
+    .glass-panel {
+      background: linear-gradient(
+        145deg,
+        rgba(252, 251, 249, 0.88) 0%,
+        rgba(247, 243, 236, 0.78) 100%
+      );
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      box-shadow:
+        0 24px 60px -15px rgba(19, 41, 31, 0.14),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+        inset 0 -1px 0 0 rgba(181, 137, 50, 0.16);
+    }
+
+    .glass-key {
+      position: relative;
+      overflow: hidden;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.82) 0%,
+        rgba(247, 243, 236, 0.52) 55%,
+        rgba(239, 232, 220, 0.65) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 6px 16px -4px rgba(19, 41, 31, 0.08),
+        0 1px 2px rgba(19, 41, 31, 0.05),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(181, 137, 50, 0.12);
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s ease,
+        border-color 0.22s ease,
+        background 0.22s ease;
+    }
+
+    .glass-key::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.65) 0%,
+        rgba(255, 255, 255, 0.08) 45%,
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    .glass-key:hover {
+      border-color: rgba(181, 137, 50, 0.45);
+      box-shadow:
+        0 10px 22px -6px rgba(19, 41, 31, 0.12),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        inset 0 0 12px rgba(181, 137, 50, 0.08);
+    }
+
+    .glass-key.is-tapped {
+      transform: scale(0.935);
+      border-color: rgba(181, 137, 50, 0.7);
+      box-shadow:
+        0 2px 6px rgba(19, 41, 31, 0.1),
+        inset 0 0 16px rgba(255, 255, 255, 0.95),
+        inset 0 1px 2px rgba(181, 137, 50, 0.25);
+    }
+
+    /* Glas-Lichtwelle beim Antippen */
+    .glass-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(229, 201, 139, 0.42) 45%,
+        rgba(255, 255, 255, 0) 75%
+      );
+      animation: glassRippleAnim 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes glassRippleAnim {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(2.6);
+        opacity: 0;
+      }
+    }
+
+    /* PIN-Glaspunkte */
+    .pin-dot {
+      transition:
+        transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .pin-dot.is-filled {
+      transform: scale(1.18);
+      background-color: #1D3B2D;
+      border-color: #B58932;
+      box-shadow:
+        0 0 12px rgba(181, 137, 50, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    .pin-dot.is-success {
+      transform: scale(1.28);
+      background-color: #B58932;
+      border-color: #1D3B2D;
+      box-shadow: 0 0 18px rgba(181, 137, 50, 0.7);
+    }
+
+    .pin-dot.is-error {
+      background-color: #B91C1C;
+      border-color: #991B1B;
+      box-shadow: 0 0 12px rgba(185, 28, 28, 0.4);
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .animate-pin-shake {
+      animation: pinShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    /* Wegfliegen des PIN-Fensters nach oben (passend zum oberen Scroll-Sog) */
+    #login-screen {
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes pinFlyUpAway {
+      0% {
+        opacity: 1;
+        transform: perspective(1000px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
+      }
+      22% {
+        opacity: 1;
+        transform: perspective(1000px) translate3d(0, 14px, 0) scale(1.015) rotateX(-2deg);
+      }
+      100% {
+        opacity: 0;
+        transform: perspective(1000px) translate3d(0, -115vh, 0) scale(0.84) rotateX(16deg);
+      }
+    }
+
+    .pin-fly-away {
+      animation: pinFlyUpAway 0.78s cubic-bezier(0.55, 0.03, 0.68, 0.19) forwards;
+      pointer-events: none;
+    }
+
+    /* ===================================================================== */
+    /* WELTALL-ZOOM & VERTIKALE ERD-ROTATION BEIM FREISCHALTEN               */
+    /* ===================================================================== */
+    .timeline-world-stage {
+      will-change: transform, opacity;
+      transform-origin: center 42%;
+      transform-style: preserve-3d;
+    }
+
+    /* Dezenter planetarer Horizont-Schimmer während des Heranzoomens */
+    .timeline-world-stage.is-space-zooming {
+      border-radius: 2.5rem;
+      box-shadow:
+        0 0 0 1px rgba(181, 137, 50, 0.22),
+        0 30px 90px -20px rgba(19, 41, 31, 0.22),
+        inset 0 0 60px rgba(252, 251, 249, 0.55);
+      background: radial-gradient(
+        ellipse 85% 75% at 50% 45%,
+        rgba(252, 251, 249, 0.72) 0%,
+        rgba(247, 243, 236, 0.35) 65%,
+        transparent 100%
+      );
+    }
+
+    /* Zielpunkt-Impuls am Ende des Landeanflugs ("einen Punkt am Ende findet") */
+    @keyframes targetBeaconPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(181, 137, 50, 0.75);
+        transform: scale(1);
+      }
+      55% {
+        box-shadow: 0 0 0 14px rgba(181, 137, 50, 0);
+        transform: scale(1.18);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(181, 137, 50, 0);
+        transform: scale(1);
+      }
+    }
+
+    .target-point-found {
+      animation: targetBeaconPulse 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-400/30 selection:text-pine-900">
+
+  <!-- Dezente winterliche Lichtpunkte / Schneesterne im Hintergrund -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. PASSWORTSCHUTZ / GLAS-KEYPAD-SCREEN (Wird vorab angezeigt)         -->
+  <!-- ===================================================================== -->
+  <section
+    id="login-screen"
+    class="relative z-20 min-h-screen flex items-center justify-center px-4 py-8 sm:py-12"
+  >
+    <div class="glass-panel w-full max-w-sm sm:max-w-md border border-cream-300/80 rounded-3xl p-6 sm:p-9 text-center animate-fade-in">
+      <!-- Kleines weihnachtliches Schloss-Emblem -->
+      <div class="mx-auto mb-4 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-pine-800 text-gold-300 flex items-center justify-center shadow-md shadow-pine-900/15">
+        <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+
+      <p class="text-[11px] uppercase tracking-[0.22em] text-gold-600 font-semibold mb-1.5">
+        Hörbuch-Adventskalender
+      </p>
+      <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-pine-900 mb-2">
+        Geschützter Bereich
+      </h1>
+      <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-5">
+        Tippe deinen 4-stelligen Zugangscode auf den Glaskacheln ein.
+      </p>
+
+      <!-- 4 Glas-Punkte als visuelle PIN-Anzeige -->
+      <div
+        id="pin-dots-wrapper"
+        class="flex items-center justify-center gap-4 mb-3 py-2"
+        aria-live="polite"
+        aria-label="PIN-Eingabestatus"
+      >
+        <span class="pin-dot w-3.5 h-3.5 rounded-full bg-cream-200/90 border border-stone-300"></span>
+        <span class="pin-dot w-3.5 h-3.5 rounded-full bg-cream-200/90 border border-stone-300"></span>
+        <span class="pin-dot w-3.5 h-3.5 rounded-full bg-cream-200/90 border border-stone-300"></span>
+        <span class="pin-dot w-3.5 h-3.5 rounded-full bg-cream-200/90 border border-stone-300"></span>
+      </div>
+
+      <!-- Status- / Fehlermeldung -->
+      <div class="min-h-[24px] mb-4 flex items-center justify-center">
+        <p id="login-error" class="hidden text-xs font-medium text-red-700 bg-red-50/90 border border-red-200 rounded-xl py-1 px-3">
+          Code nicht korrekt – bitte erneut tippen
+        </p>
+        <p id="login-hint" class="text-[11px] text-stone-400">
+          Tipp oder Tastatur (0–9)
+        </p>
+      </div>
+
+      <!-- 3x4 Zahlen-Glaskacheln (ohne Handytastatur bedienbar) -->
+      <div
+        id="glass-keypad"
+        class="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-[290px] mx-auto"
+        role="group"
+        aria-label="Zahlenfeld zur PIN-Eingabe"
+      >
+        <button type="button" data-pin-digit="1" class="glass-key h-14 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-pine-900 cursor-pointer">
+          <span class="font-serif text-xl sm:text-2xl font-semibold leading-none">1</span>
+        </button>
+        <button type="button" data-pin-digit="2" class="glass-key h-14 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-pine-900 cursor-pointer">
+          <span class="font-serif text-xl sm:text-2xl font-semibold leading-none">2</span>
+        </button>
+        <button type="button" data-pin-digit="3" class="glass-key h-14 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-pine-900 cursor-pointer">
+          <span class="font-serif text-xl sm:text-2xl font-semibold leading-none">3</span>
+        </button>
+
+        <button type="button" data-pin-digit="4" class="glass-key h-14 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-pine-900 cursor-pointer">
+          <span class="font-serif text-xl sm:text-2xl font-semibold leading-none">4</span>
+        </button>
+        <button type="button" data-pin-digit="5" class="glass-key h-14 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-pine-900 cursor-pointer">
+          <span class="font-serif text-xl sm:text-2xl font-semibold leading-none">5</span>
+        </button>
+        <button type="button" data-pin-digit="6" class="glass-key h-14 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-pine-900 cursor-pointer">
+          <span class="font-serif text-xl sm:text-2xl font-semibold leading-none">6</span>
+        </button>
+
+        <button type="button" data-pin-digit="7" class="glass-key h-14 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-pine-900 cursor-pointer">
+          <span class="font-serif text-xl sm:text-2xl font-semibold leading-none">7</span>
+        </button>
+        <button type="button" data-pin-digit="8" class="glass-key h-14 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-pine-900 cursor-pointer">
+          <span class="font-serif text-xl sm:text-2xl font-semibold leading-none">8</span>
+        </button>
+        <button type="button" data-pin-digit="9" class="glass-key h-14 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-pine-900 cursor-pointer">
+          <span class="font-serif text-xl sm:text-2xl font-semibold leading-none">9</span>
+        </button>
+
+        <!-- Zurücksetzen-Kachel -->
+        <button
+          type="button"
+          data-pin-action="clear"
+          aria-label="Eingabe löschen"
+          title="Alle Ziffern löschen"
+          class="glass-key h-14 sm:h-16 rounded-2xl flex items-center justify-center text-stone-500 hover:text-pine-900 cursor-pointer"
+        >
+          <span class="text-xs font-semibold uppercase tracking-wider">C</span>
+        </button>
+
+        <!-- Ziffer 0 -->
+        <button type="button" data-pin-digit="0" class="glass-key h-14 sm:h-16 rounded-2xl flex flex-col items-center justify-center text-pine-900 cursor-pointer">
+          <span class="font-serif text-xl sm:text-2xl font-semibold leading-none">0</span>
+        </button>
+
+        <!-- Rücktaste / Letzte Ziffer entfernen -->
+        <button
+          type="button"
+          data-pin-action="backspace"
+          aria-label="Letzte Ziffer löschen"
+          title="Letzte Ziffer löschen"
+          class="glass-key h-14 sm:h-16 rounded-2xl flex items-center justify-center text-stone-600 hover:text-pine-900 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HAUPTANSICHT: DEZENT WEIHNACHTLICHER VERTIKALER ZEITSTRAHL          -->
+  <!-- ===================================================================== -->
+  <main id="main-content" class="hidden relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+    <!-- Dynamische Sog-Ränder oben & unten beim Scrollen -->
+    <div id="scroll-vortex-top" class="scroll-vortex-top" aria-hidden="true"></div>
+    <div id="scroll-vortex-bottom" class="scroll-vortex-bottom" aria-hidden="true"></div>
+
+    <!-- Zoombare Welt-Bühne für den Landeanflug aus dem Weltall -->
+    <div id="timeline-world-stage" class="timeline-world-stage">
+      <!-- Dezente Kopfzeile -->
+      <header class="timeline-suction-card text-center mb-12 sm:mb-16 animate-fade-in">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <span>Dein persönlicher Hörbuch-Begleiter</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-pine-900 tracking-tight mb-3">
+        Hörbuch-Adventskalender
+      </h1>
+      <p class="text-stone-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        Vom gemeinsamen Hörabenteuer 2026 bis zur Ideenschmiede und dem nächsten Kapitel im Dezember 2027.
+      </p>
+    </header>
+
+    <!-- VERTIKALER ZEITSTRAHL (Von oben nach unten) -->
+    <div class="relative pl-8 sm:pl-12 space-y-10 sm:space-y-14">
+      <!-- Durchgehende vertikale Zeitstrahl-Linie -->
+      <div
+        aria-hidden="true"
+        class="absolute left-3.5 sm:left-5 top-4 bottom-4 w-0.5 bg-gradient-to-b from-pine-800 via-gold-500 to-cream-300 rounded-full"
+      ></div>
+
+      <!-- ================================================================= -->
+      <!-- KACHEL 1: ADVENTSKALENDER 2026                                    -->
+      <!-- ================================================================= -->
+      <article class="timeline-suction-card relative animate-fade-in" style="animation-delay: 0.05s;">
+        <!-- Zeitstrahl-Punkt -->
+        <div
+          aria-hidden="true"
+          class="absolute -left-8 sm:-left-12 top-6 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-pine-800 border-4 border-cream-100 text-gold-300 flex items-center justify-center shadow-sm"
+        >
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <div class="bg-cream-50/95 border border-cream-300/90 rounded-3xl p-5 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-pine-800 bg-pine-800/10 px-3 py-1 rounded-full">
+              Adventskalender 2026
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 bg-cream-200/70 px-3 py-1 rounded-full">
+              <svg class="w-3.5 h-3.5 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Hörzeit: ca. 3,5 Stunden
+            </span>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <!-- Kleines Hörbuch-Icon -->
+            <div class="shrink-0 w-12 h-12 rounded-2xl bg-pine-800 text-gold-300 flex items-center justify-center shadow-sm mt-0.5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <h2 class="font-serif text-xl sm:text-2xl font-semibold text-pine-900 mb-1.5">
+                Die drei ??? – Nacht in Angst
+              </h2>
+              <p class="text-sm text-stone-600 leading-relaxed mb-4">
+                24 Türchen voller Spannung, nächtlicher Museums-Atmosphäre und Ermittlergeist in Rocky Beach.
+              </p>
+
+              <!-- Dezenter Rücklink / Hinweis zum Adventskalender 2026 -->
+              <div class="pt-3 border-t border-cream-200 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-stone-500">
+                  Du kommst direkt vom Kalender 2026?
+                </span>
+                <a
+                  id="link-2026"
+                  href="#"
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-pine-800 hover:text-gold-600 transition py-1"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                  </svg>
+                  <span>Zurück zum Adventskalender 2026</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- KACHEL 2: ADVENTSKALENDER 2027 (ABSTIMMUNG & BRAINSTORMING)       -->
+      <!-- ================================================================= -->
+      <article class="timeline-suction-card relative animate-fade-in" style="animation-delay: 0.15s;">
+        <!-- Zeitstrahl-Punkt (Gold hervorgehoben als aktive Station / Zielpunkt) -->
+        <div
+          id="timeline-dot-2027-active"
+          aria-hidden="true"
+          class="absolute -left-8 sm:-left-12 top-6 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-gold-500 border-4 border-cream-100 text-white flex items-center justify-center shadow-md shadow-gold-500/20"
+        >
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+
+        <div class="bg-cream-50 border-2 border-gold-400/60 rounded-3xl p-5 sm:p-8 shadow-md shadow-gold-500/5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-600 bg-gold-400/15 px-3 py-1 rounded-full">
+              Adventskalender 2027 · Planung
+            </span>
+            <span id="status-badge-2027" class="text-xs font-medium text-pine-800 bg-cream-200/80 px-3 py-1 rounded-full">
+              Noch kein festes Thema gesetzt
+            </span>
+          </div>
+
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-pine-900 mb-2">
+            Welches Hörbuch begleitet dich 2027?
+          </h2>
+          <p class="text-sm text-stone-600 leading-relaxed mb-6">
+            Noch steht das Thema für Dezember 2027 nicht fest. Hör dir drei erste Ideen als kurze Kostprobe an, bewerte deine Favoriten von 1 bis 5 und gestalte eigene Ideen-Kacheln.
+          </p>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <button
+              id="open-modal-btn"
+              type="button"
+              class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-pine-800 hover:bg-pine-700 active:scale-[0.99] text-cream-50 font-medium text-sm shadow-md shadow-pine-900/15 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+              </svg>
+              <span>Zur Abstimmung &amp; Ideen</span>
+            </button>
+
+            <!-- Live-Anzeige über bereits gespeicherte Bewertungen/Ideen -->
+            <p id="saved-summary-hint" class="text-xs text-stone-500 text-center sm:text-right">
+              3 Hörproben &amp; Brainstorming verfügbar
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- KACHEL 3: AUSBLICK / LINK ZUM ADVENTSKALENDER 2027 (ZEITGESTEUERT) -->
+      <!-- ================================================================= -->
+      <article class="timeline-suction-card relative animate-fade-in" style="animation-delay: 0.25s;">
+        <!-- Zeitstrahl-Punkt -->
+        <div
+          id="timeline-dot-2027-link"
+          aria-hidden="true"
+          class="absolute -left-8 sm:-left-12 top-6 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-cream-200 border-4 border-cream-100 text-stone-500 flex items-center justify-center shadow-sm transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+
+        <div
+          id="card-2027-link"
+          class="bg-cream-50/80 border border-cream-300 rounded-3xl p-5 sm:p-8 shadow-sm transition-all"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-stone-600 bg-cream-200/90 px-3 py-1 rounded-full">
+              Ausblick · 1. Dezember 2027
+            </span>
+            <span id="lock-status-pill" class="inline-flex items-center gap-1.5 text-xs font-medium text-amber-800 bg-amber-100/80 border border-amber-200 px-3 py-1 rounded-full">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span>Noch verschlossen</span>
+            </span>
+          </div>
+
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-pine-900 mb-2">
+            Adventskalender 2027 öffnen
+          </h2>
+
+          <!-- GESPERRTER ZUSTAND (Vor dem 1. Dezember 2027, 00:00 Uhr) -->
+          <div id="locked-2027-container" class="space-y-4">
+            <p class="text-sm font-medium text-pine-900 bg-cream-200/70 border border-cream-300 rounded-2xl px-4 py-3 flex items-center gap-2.5">
+              <svg class="w-5 h-5 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Dieser Link wird erst freigeschaltet am 1. Dezember 2027.</span>
+            </p>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                class="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-stone-200/90 text-stone-400 text-sm font-medium cursor-not-allowed select-none"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <span>Zum Adventskalender 2027</span>
+              </button>
+
+              <span id="countdown-2027" class="text-xs text-stone-500"></span>
+            </div>
+          </div>
+
+          <!-- FREIGESCHALTETER ZUSTAND (Ab dem 2027-12-01, 00:00 Uhr) -->
+          <div id="unlocked-2027-container" class="hidden space-y-4">
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Es ist soweit! Das erste Türchen für 2027 wartet auf dich. Klicke auf den Button, um direkt zum neuen Hörbuch-Adventskalender zu wechseln.
+            </p>
+            <a
+              id="link-2027-active"
+              href="https://DEIN-LINK-ZUM-ADVENTSKALENDER-2027.example"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="min-h-[48px] inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-pine-800 hover:bg-pine-700 text-cream-50 text-sm font-medium shadow-md shadow-pine-900/15 transition"
+            >
+              <span>Zum Adventskalender 2027</span>
+              <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Dezenter Footer -->
+    <footer class="timeline-suction-card mt-14 pt-6 border-t border-cream-300/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <span>Mit Vorfreude zusammengestellt für die Adventszeit</span>
+      <button
+        id="logout-btn"
+        type="button"
+        class="min-h-[40px] px-2 text-stone-500 hover:text-pine-800 underline underline-offset-4 transition cursor-pointer"
+      >
+        Seite wieder sperren
+      </button>
+    </footer>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. POP-UP-FENSTER (MODAL): VORSCHLÄGE, RANKING (1–5) & BRAINSTORMING    -->
+  <!-- ===================================================================== -->
+  <div
+    id="voting-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-pine-900/60 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-3xl h-[94dvh] sm:h-auto sm:max-h-[92vh] flex flex-col bg-cream-50 border border-cream-300 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-in">
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-8 py-4 sm:py-5 bg-cream-100/95 border-b border-cream-300 flex items-start justify-between gap-4 shrink-0">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-gold-600">
+            Adventskalender 2027
+          </span>
+          <h2 id="modal-title" class="font-serif text-lg sm:text-2xl font-semibold text-pine-900">
+            Abstimmung &amp; eigene Ideen
+          </h2>
+        </div>
+
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Fenster schließen"
+          class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-stone-500 hover:text-pine-900 hover:bg-cream-200 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollbarer Inhalt -->
+      <div class="modal-scroll overflow-y-auto px-4 sm:px-8 py-5 sm:py-6 space-y-8 flex-1">
+        <!-- Kurze Einleitung -->
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Hör dir die drei kurzen Kostproben an und bewerte jeden Vorschlag von <strong class="font-semibold text-pine-900">1 („Muss nicht sein“)</strong> bis <strong class="font-semibold text-pine-900">5 („Oh, auf jeden Fall!“)</strong>. Alle Bewertungen und deine eigenen Ideenkacheln bleiben dauerhaft gespeichert.
+        </p>
+
+        <!-- Container für die 3 individuell gestalteten Vorschlagskategorien -->
+        <div id="proposals-container" class="space-y-6"></div>
+
+        <!-- =============================================================== -->
+        <!-- BRAINSTORMING-BEREICH UNTEN IM POP-UP (GROSSE IDEEN-KACHELN)    -->
+        <!-- =============================================================== -->
+        <section class="pt-7 border-t border-cream-300">
+          <div class="mb-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gold-600">
+              Deine eigenen Vorschläge
+            </span>
+            <h3 class="font-serif text-lg sm:text-xl font-semibold text-pine-900 mt-0.5 mb-1">
+              Eigene Ideen als Kachel hinzufügen
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Schreib ein Buch, ein Genre oder eine Stimmung hinein – jede Idee erhält automatisch ein passendes eigenes Design, bleibt dauerhaft gespeichert und kann genau wie die Vorschläge oben bewertet werden.
+            </p>
+          </div>
+
+          <!-- Eingabefeld + Button -->
+          <form id="idea-form" class="flex flex-col sm:flex-row gap-2.5 mb-6">
+            <label for="idea-input" class="sr-only">Eigene Idee eingeben</label>
+            <input
+              id="idea-input"
+              type="text"
+              maxlength="120"
+              placeholder="z. B. Nordischer Krimi, Magische Fantasy, Klassiker, Weltall …"
+              class="flex-1 min-h-[48px] px-4 py-3 rounded-2xl bg-white border border-cream-300 text-sm text-pine-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-gold-500/50 focus:border-gold-500 transition"
+            />
+            <button
+              type="submit"
+              class="min-h-[48px] px-5 py-3 rounded-2xl bg-pine-800 hover:bg-pine-700 active:scale-[0.99] text-cream-50 text-sm font-medium shadow-sm transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            >
+              <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Idee hinzufügen</span>
+            </button>
+          </form>
+
+          <!-- Liste der gespeicherten Ideen als große, eigenständig gestaltete Kacheln -->
+          <div id="ideas-list" class="grid grid-cols-1 gap-5"></div>
+        </section>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-4 sm:px-8 py-3.5 sm:py-4 bg-cream-100/95 border-t border-cream-300 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <button
+          id="copy-summary-btn"
+          type="button"
+          class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cream-200 hover:bg-cream-300/80 text-pine-900 text-xs font-medium transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-pine-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span id="copy-summary-label">Auswahl kopieren</span>
+        </button>
+
+        <button
+          id="done-modal-btn"
+          type="button"
+          class="min-h-[44px] px-6 py-2.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-cream-50 text-sm font-medium transition cursor-pointer"
+        >
+          Fertig &amp; schließen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: KONFIGURATION & LOGIK                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 0. ZENTRALE KONFIGURATION (HIER DEINE LINKS & MP3-URLS EINTRAGEN)
+     * =========================================================================
+     */
+    const CONFIG = {
+      // Zugangscode für den Startbildschirm
+      PASSWORT: '0208',
+
+      // Rücklink zum Adventskalender 2026
+      URL_ADVENTSKALENDER_2026: 'https://DEIN-LINK-ZUM-ADVENTSKALENDER-2026.example',
+
+      // Ziel-URL für den Adventskalender 2027 (wird ab 1. Dezember 2027 freigeschaltet)
+      URL_ADVENTSKALENDER_2027: 'https://DEIN-LINK-ZUM-ADVENTSKALENDER-2027.example',
+
+      // Freischaltzeitpunkt: 1. Dezember 2027, 00:00 Uhr
+      FREISCHALT_DATUM_2027: '2027-12-01T00:00:00',
+
+      // Die 3 Vorschlagskategorien für 2027 inkl. GitHub-MP3-Platzhalter
+      VORSCHLAEGE: [
+        {
+          id: 'drei_fragezeichen',
+          titel: 'Nochmal „Die drei ???“',
+          untertitel: 'Ein neuer Fall mit Justus, Peter & Bob in Rocky Beach',
+          mp3Url: 'MP3_URL_DREI_FRAGEZEICHEN',
+        },
+        {
+          id: 'hot_romans',
+          titel: 'Hot Romance',
+          untertitel: 'Sinnliche Spannung, Knistern & große Gefühle für kalte Winterabende',
+          mp3Url: 'MP3_URL_HOT_ROMANS',
+        },
+        {
+          id: 'schirach',
+          titel: 'Kurzgeschichten im Stil von Ferdinand von Schirach',
+          untertitel: 'Präzise, nachdenkliche Fälle über Schuld, Moral und Menschlichkeit',
+          mp3Url: 'MP3_URL_SCHIRACH',
+        },
+      ],
+    };
+
+    // Schlüssel für sessionStorage & localStorage
+    const STORAGE_KEYS = {
+      SESSION_AUTH: 'adventskalender_session_unlocked_0208',
+      RATINGS: 'adventskalender_2027_ratings_v1',
+      IDEAS: 'adventskalender_2027_ideas_v1',
+    };
+
+    // Beschriftungen für das 1–5-Ranking
+    const RATING_LABELS = {
+      1: '1 – Muss nicht sein',
+      2: '2 – Eher weniger',
+      3: '3 – Klingt ganz gut',
+      4: '4 – Sehr gerne!',
+      5: '5 – Oh, auf jeden Fall!',
+    };
+
+    /**
+     * Dezente winterliche Lichtpunkte / Schneeflocken im Hintergrund erzeugen
+     */
+    function initSnowflakes() {
+      const container = document.getElementById('snow-container');
+      if (!container) return;
+
+      const count = 22;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        const size = 3 + Math.random() * 4;
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.animationDuration = `${11 + Math.random() * 12}s`;
+        flake.style.animationDelay = `${-Math.random() * 15}s`;
+        container.appendChild(flake);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 1. GLAS-KEYPAD PASSWORTSCHUTZ (0208), FLUG-ANIMATION & DOPPELTIPP-SKIP
+     * =========================================================================
+     */
+    function initAuth() {
+      const loginScreen = document.getElementById('login-screen');
+      const mainContent = document.getElementById('main-content');
+      const keypad = document.getElementById('glass-keypad');
+      const dotsWrapper = document.getElementById('pin-dots-wrapper');
+      const dots = Array.from(dotsWrapper.querySelectorAll('.pin-dot'));
+      const loginError = document.getElementById('login-error');
+      const loginHint = document.getElementById('login-hint');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      const pinLength = CONFIG.PASSWORT.length;
+      let currentPin = '';
+      let isLockedBusy = false;
+      let isTransitionRunning = false;
+      let transitionRafId = null;
+      let transitionTimerId = null;
+      let lastTapTimestamp = 0;
+
+      // Prüfen, ob in der aktuellen Browser-Sitzung bereits entsperrt wurde
+      if (sessionStorage.getItem(STORAGE_KEYS.SESSION_AUTH) === 'true') {
+        showMainViewInstant();
+      }
+
+      // Glas-Lichtwelle + Tastendruck-Animation auslösen
+      function triggerGlassEffect(keyEl, clientX, clientY) {
+        if (!keyEl) return;
+
+        keyEl.classList.remove('is-tapped');
+        void keyEl.offsetWidth;
+        keyEl.classList.add('is-tapped');
+        setTimeout(() => keyEl.classList.remove('is-tapped'), 180);
+
+        const rect = keyEl.getBoundingClientRect();
+        const x = typeof clientX === 'number' ? clientX - rect.left : rect.width / 2;
+        const y = typeof clientY === 'number' ? clientY - rect.top : rect.height / 2;
+        const maxDim = Math.max(rect.width, rect.height);
+
+        const ripple = document.createElement('span');
+        ripple.className = 'glass-ripple';
+        ripple.style.width = `${maxDim}px`;
+        ripple.style.height = `${maxDim}px`;
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        keyEl.appendChild(ripple);
+
+        setTimeout(() => ripple.remove(), 560);
+      }
+
+      // Aktualisiert die 4 Glaspunkte
+      function updatePinDots(state = 'normal') {
+        dots.forEach((dot, idx) => {
+          dot.classList.remove('is-filled', 'is-success', 'is-error');
+          if (state === 'success') {
+            dot.classList.add('is-success');
+          } else if (state === 'error') {
+            dot.classList.add('is-error');
+          } else if (idx < currentPin.length) {
+            dot.classList.add('is-filled');
+          }
+        });
+      }
+
+      function appendDigit(digit, keyEl, clientX, clientY) {
+        if (isLockedBusy || isTransitionRunning || !mainContent.classList.contains('hidden')) return;
+
+        triggerGlassEffect(keyEl, clientX, clientY);
+        loginError.classList.add('hidden');
+        loginHint.classList.remove('hidden');
+
+        if (currentPin.length >= pinLength) return;
+        currentPin += digit;
+        updatePinDots('normal');
+
+        if (currentPin.length === pinLength) {
+          evaluatePin();
+        }
+      }
+
+      function handleBackspace(keyEl, clientX, clientY) {
+        if (isLockedBusy || isTransitionRunning || !mainContent.classList.contains('hidden')) return;
+        triggerGlassEffect(keyEl, clientX, clientY);
+        if (currentPin.length > 0) {
+          currentPin = currentPin.slice(0, -1);
+          updatePinDots('normal');
+          loginError.classList.add('hidden');
+          loginHint.classList.remove('hidden');
+        }
+      }
+
+      function handleClear(keyEl, clientX, clientY) {
+        if (isLockedBusy || isTransitionRunning || !mainContent.classList.contains('hidden')) return;
+        triggerGlassEffect(keyEl, clientX, clientY);
+        currentPin = '';
+        updatePinDots('normal');
+        loginError.classList.add('hidden');
+        loginHint.classList.remove('hidden');
+      }
+
+      function evaluatePin() {
+        isLockedBusy = true;
+
+        if (currentPin === CONFIG.PASSWORT) {
+          sessionStorage.setItem(STORAGE_KEYS.SESSION_AUTH, 'true');
+          updatePinDots('success');
+
+          // Kurzer Moment für das goldene Aufleuchten der Glaspunkte, dann Übergangs-Animation
+          transitionTimerId = setTimeout(() => {
+            startPlayfulUnlockTransition();
+          }, 180);
+        } else {
+          updatePinDots('error');
+          loginHint.classList.add('hidden');
+          loginError.classList.remove('hidden');
+          dotsWrapper.classList.remove('animate-pin-shake');
+          void dotsWrapper.offsetWidth;
+          dotsWrapper.classList.add('animate-pin-shake');
+
+          setTimeout(() => {
+            currentPin = '';
+            updatePinDots('normal');
+            isLockedBusy = false;
+          }, 520);
+        }
+      }
+
+      /**
+       * Spieleriche, wertige Übergangs-Animation:
+       * 1. Das PIN-Fenster fliegt perspektivisch nach oben weg.
+       * 2. Darunter erscheint zunächst ein leeres, stark herausgezoomtes Feld (wie aus dem Weltall).
+       * 3. Während das Feld zunehmend heranzoomt, scrollen die Kacheln wie auf einer vertikal
+       *    rotierenden Erde von oben ins Feld herunter und rasten am Ende auf dem Zielpunkt ein.
+       * 4. Doppeltipp irgendwo auf das Display bricht die Animation sofort ab.
+       */
+      function startPlayfulUnlockTransition() {
+        isTransitionRunning = true;
+        lastTapTimestamp = 0;
+
+        // PIN-Fenster nach oben wegfliegen lassen
+        loginScreen.classList.add('pin-fly-away');
+
+        // Hauptbereich als Bühne vorbereiten
+        const worldStage = document.getElementById('timeline-world-stage');
+        const targetDot = document.getElementById('timeline-dot-2027-active');
+
+        mainContent.classList.remove('hidden');
+        mainContent.style.position = 'fixed';
+        mainContent.style.inset = '0';
+        mainContent.style.overflow = 'hidden';
+        mainContent.style.zIndex = '15';
+        mainContent.style.display = 'flex';
+        mainContent.style.alignItems = 'center';
+        mainContent.style.justifyContent = 'center';
+
+        // Das zunächst leere Feld sehr klein und herausgezoomt starten
+        if (worldStage) {
+          worldStage.classList.add('is-space-zooming');
+          worldStage.style.width = '100%';
+          worldStage.style.opacity = '0';
+          worldStage.style.transform = 'perspective(1100px) scale(0.24)';
+        }
+
+        const cards = Array.from(mainContent.querySelectorAll('.timeline-suction-card'));
+        const viewportH = window.innerHeight || 800;
+
+        // Alle Kacheln oberhalb des Horizonts positionieren, damit das Feld anfangs leer ist
+        cards.forEach((card, index) => {
+          card.classList.remove('animate-fade-in');
+          card.style.opacity = '0';
+          card.style.transformOrigin = 'center center';
+          card.style.transform = `perspective(950px) translate3d(0, ${-(viewportH * 0.85 + index * 150)}px, 0) scale(0.84) rotateX(32deg)`;
+        });
+
+        const duration = 1550;
+        const startTime = performance.now();
+
+        function step(now) {
+          if (!isTransitionRunning) return;
+
+          const elapsed = now - startTime;
+          const rawProgress = Math.min(1, elapsed / duration);
+
+          // 1. Feld-Zoom aus dem Weltall (0.24 -> 1.0) mit sanfter Lande-Verzögerung
+          const fieldEase = 1 - Math.pow(1 - rawProgress, 3.1);
+          const fieldScale = 0.24 + 0.76 * fieldEase;
+          const fieldOpacity = Math.min(1, rawProgress * 4.2);
+
+          if (worldStage) {
+            worldStage.style.opacity = fieldOpacity.toFixed(3);
+            worldStage.style.transform = `perspective(1100px) scale(${fieldScale.toFixed(4)})`;
+          }
+
+          // 2. Nach kurzem Moment (ab 10% Fortschritt) scrollen die Kacheln von oben
+          //    wie auf einer vertikal drehenden Erde in das heranzoomende Feld herunter
+          const cardsWindow = Math.max(0, Math.min(1, (rawProgress - 0.1) / 0.86));
+
+          cards.forEach((card, index) => {
+            // Gestaffelter Einlauf von oben nach unten (untere Kacheln folgen der Rotation)
+            const orderOffset = (cards.length - 1 - index) * 0.055;
+            const localRaw = Math.max(
+              0,
+              Math.min(1, (cardsWindow - orderOffset) / Math.max(0.45, 1 - orderOffset))
+            );
+            const localEase = 1 - Math.pow(1 - localRaw, 3.4);
+
+            const startDropY = -(viewportH * 0.78 + index * 120);
+            const translateY = (1 - localEase) * startDropY;
+            const cardScale = 0.85 + 0.15 * localEase;
+            const rotateX = 30 * (1 - localEase);
+
+            card.style.opacity = Math.min(1, localRaw * 2.4).toFixed(3);
+            card.style.transform = `perspective(950px) translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${cardScale.toFixed(4)}) rotateX(${rotateX.toFixed(2)}deg)`;
+          });
+
+          if (rawProgress < 1) {
+            transitionRafId = requestAnimationFrame(step);
+          } else {
+            finishUnlockTransition(true);
+          }
+        }
+
+        transitionRafId = requestAnimationFrame(step);
+      }
+
+      // Beendet oder überspringt die Übergangsanimation sofort
+      function finishUnlockTransition(showTargetPulse = false) {
+        if (transitionTimerId) {
+          clearTimeout(transitionTimerId);
+          transitionTimerId = null;
+        }
+        if (transitionRafId) {
+          cancelAnimationFrame(transitionRafId);
+          transitionRafId = null;
+        }
+
+        isTransitionRunning = false;
+        isLockedBusy = false;
+
+        loginScreen.classList.add('hidden');
+        loginScreen.classList.remove('pin-fly-away');
+
+        const worldStage = document.getElementById('timeline-world-stage');
+        if (worldStage) {
+          worldStage.classList.remove('is-space-zooming');
+          worldStage.style.width = '';
+          worldStage.style.opacity = '';
+          worldStage.style.transform = '';
+        }
+
+        mainContent.classList.remove('hidden');
+        mainContent.style.position = '';
+        mainContent.style.inset = '';
+        mainContent.style.overflow = '';
+        mainContent.style.zIndex = '';
+        mainContent.style.display = '';
+        mainContent.style.alignItems = '';
+        mainContent.style.justifyContent = '';
+
+        const cards = mainContent.querySelectorAll('.timeline-suction-card');
+        cards.forEach((card) => {
+          card.style.opacity = '';
+          card.style.transform = '';
+          card.style.transformOrigin = '';
+        });
+
+        // Zielpunkt-Impuls am Ende der Landung auf dem aktiven 2027-Knoten
+        const targetDot = document.getElementById('timeline-dot-2027-active');
+        if (showTargetPulse && targetDot) {
+          targetDot.classList.remove('target-point-found');
+          void targetDot.offsetWidth;
+          targetDot.classList.add('target-point-found');
+        }
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        window.dispatchEvent(new Event('scroll'));
+      }
+
+      // Sofortige Anzeige (z. B. bei aktiver Browser-Sitzung)
+      function showMainViewInstant() {
+        loginScreen.classList.add('hidden');
+        mainContent.classList.remove('hidden');
+      }
+
+      // Seite wieder sperren
+      function lockApp() {
+        sessionStorage.removeItem(STORAGE_KEYS.SESSION_AUTH);
+        currentPin = '';
+        isLockedBusy = false;
+        isTransitionRunning = false;
+        updatePinDots('normal');
+        loginError.classList.add('hidden');
+        loginHint.classList.remove('hidden');
+        loginScreen.classList.remove('hidden', 'pin-fly-away');
+        mainContent.classList.add('hidden');
+      }
+
+      // Doppeltipp (Touch) oder Doppelklick (Maus) irgendwo auf dem Display überspringt die Animation sofort
+      document.addEventListener(
+        'touchend',
+        (e) => {
+          if (!isTransitionRunning) return;
+          const now = Date.now();
+          if (now - lastTapTimestamp < 360) {
+            e.preventDefault();
+            finishUnlockTransition();
+            lastTapTimestamp = 0;
+          } else {
+            lastTapTimestamp = now;
+          }
+        },
+        { passive: false }
+      );
+
+      document.addEventListener('dblclick', () => {
+        if (isTransitionRunning) {
+          finishUnlockTransition();
+        }
+      });
+
+      // Touch-, Maus- & Tastatur-Events auf den Glaskacheln
+      keypad.querySelectorAll('button').forEach((btn) => {
+        let lastPointerTime = 0;
+
+        const activateButton = (clientX, clientY) => {
+          const digit = btn.getAttribute('data-pin-digit');
+          const action = btn.getAttribute('data-pin-action');
+
+          if (digit !== null) {
+            appendDigit(digit, btn, clientX, clientY);
+          } else if (action === 'backspace') {
+            handleBackspace(btn, clientX, clientY);
+          } else if (action === 'clear') {
+            handleClear(btn, clientX, clientY);
+          }
+        };
+
+        btn.addEventListener('pointerdown', (e) => {
+          lastPointerTime = Date.now();
+          activateButton(e.clientX, e.clientY);
+        });
+
+        btn.addEventListener('click', () => {
+          // Nur auslösen, wenn der Klick per Tastatur (Enter/Space) erfolgte
+          if (Date.now() - lastPointerTime > 350) {
+            activateButton();
+          }
+        });
+      });
+
+      // Physische Tastatureingabe (0–9, Backspace, Escape) als bequeme Alternative
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('voting-modal');
+        if (!mainContent.classList.contains('hidden') || (modal && !modal.classList.contains('hidden'))) {
+          return;
+        }
+
+        if (/^[0-9]$/.test(e.key)) {
+          e.preventDefault();
+          const targetBtn = keypad.querySelector(`[data-pin-digit="${e.key}"]`);
+          appendDigit(e.key, targetBtn);
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+          const backBtn = keypad.querySelector('[data-pin-action="backspace"]');
+          handleBackspace(backBtn);
+        } else if (e.key === 'Escape' || e.key === 'Delete') {
+          e.preventDefault();
+          const clearBtn = keypad.querySelector('[data-pin-action="clear"]');
+          handleClear(clearBtn);
+        }
+      });
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', lockApp);
+      }
+
+      return {
+        isAnimating: () => isTransitionRunning,
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 2. LINKS & AUTOMATISCHE FREISCHALTUNG AM 1. DEZEMBER 2027
+     * =========================================================================
+     */
+    function initLinksAndUnlockTimer() {
+      const link2026 = document.getElementById('link-2026');
+      const link2027Active = document.getElementById('link-2027-active');
+      const lockedContainer = document.getElementById('locked-2027-container');
+      const unlockedContainer = document.getElementById('unlocked-2027-container');
+      const lockStatusPill = document.getElementById('lock-status-pill');
+      const timelineDot = document.getElementById('timeline-dot-2027-link');
+      const card2027Link = document.getElementById('card-2027-link');
+      const countdownEl = document.getElementById('countdown-2027');
+
+      if (link2026) {
+        link2026.href = CONFIG.URL_ADVENTSKALENDER_2026;
+      }
+      if (link2027Active) {
+        link2027Active.href = CONFIG.URL_ADVENTSKALENDER_2027;
+      }
+
+      const unlockDate = new Date(CONFIG.FREISCHALT_DATUM_2027);
+
+      function updateUnlockState() {
+        const now = new Date();
+        const isUnlocked = now.getTime() >= unlockDate.getTime();
+
+        if (isUnlocked) {
+          lockedContainer.classList.add('hidden');
+          unlockedContainer.classList.remove('hidden');
+
+          lockStatusPill.className =
+            'inline-flex items-center gap-1.5 text-xs font-medium text-pine-800 bg-pine-800/10 border border-pine-800/20 px-3 py-1 rounded-full';
+          lockStatusPill.innerHTML = `
+            <svg class="w-3.5 h-3.5 text-pine-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+            </svg>
+            <span>Freigeschaltet</span>
+          `;
+
+          timelineDot.classList.remove('bg-cream-200', 'text-stone-500');
+          timelineDot.classList.add('bg-pine-800', 'text-gold-300');
+          card2027Link.classList.add('border-pine-800/30', 'bg-cream-50');
+        } else if (countdownEl) {
+          const diffMs = unlockDate.getTime() - now.getTime();
+          const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+          countdownEl.textContent = `Noch ${days} Tage & ${hours} Std.`;
+        }
+      }
+
+      updateUnlockState();
+      setInterval(updateUnlockState, 30000);
+    }
+
+    /**
+     * =========================================================================
+     * 3. DYNAMISCHE SCROLL-SOG-ANIMATION (OBEN EINSIEHEN / UNTEN ZIEHEN)
+     * =========================================================================
+     */
+    function initScrollSuction(authController) {
+      const mainContent = document.getElementById('main-content');
+      const vortexTop = document.getElementById('scroll-vortex-top');
+      const vortexBottom = document.getElementById('scroll-vortex-bottom');
+      if (!mainContent || !vortexTop || !vortexBottom) return;
+
+      let lastScrollY = window.scrollY;
+      let scrollVelocity = 0;
+      let rafScheduled = false;
+
+      function updateSuction() {
+        rafScheduled = false;
+        if (mainContent.classList.contains('hidden')) return;
+        if (authController && authController.isAnimating()) return;
+
+        const currentScrollY = window.scrollY;
+        const deltaY = currentScrollY - lastScrollY;
+        lastScrollY = currentScrollY;
+
+        scrollVelocity = scrollVelocity * 0.72 + deltaY * 0.28;
+        const clampedVel = Math.max(-28, Math.min(28, scrollVelocity));
+
+        // Lichtsog-Ränder oben & unten dynamisch verstärken
+        const topBoost = Math.max(0, clampedVel) / 28;
+        const bottomBoost = Math.max(0, -clampedVel) / 28;
+
+        vortexTop.style.setProperty('--vortex-top-opacity', (0.26 + topBoost * 0.55).toFixed(2));
+        vortexTop.style.setProperty('--vortex-top-scale', (1 + topBoost * 0.45).toFixed(2));
+
+        vortexBottom.style.setProperty('--vortex-bottom-opacity', (0.26 + bottomBoost * 0.55).toFixed(2));
+        vortexBottom.style.setProperty('--vortex-bottom-scale', (1 + bottomBoost * 0.45).toFixed(2));
+
+        const vh = window.innerHeight || 800;
+        const topZone = Math.min(190, vh * 0.24);
+        const bottomZone = Math.min(210, vh * 0.26);
+
+        const cards = mainContent.querySelectorAll('.timeline-suction-card');
+        cards.forEach((card) => {
+          const rect = card.getBoundingClientRect();
+
+          // Oben: Karte wird perspektivisch nach oben eingesogen
+          if (rect.top < topZone) {
+            const ratio = Math.max(0, Math.min(1, (topZone - rect.top) / (topZone + rect.height * 0.45)));
+            const scale = 1 - ratio * 0.085;
+            const translateY = -ratio * 22;
+            const rotateX = ratio * 11;
+            const opacity = 1 - ratio * 0.48;
+
+            card.style.transformOrigin = 'center top';
+            card.style.opacity = opacity.toFixed(3);
+            card.style.transform = `perspective(900px) translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotateX(${rotateX.toFixed(2)}deg)`;
+          }
+          // Unten: Karte wird elastisch von unten herangezogen
+          else if (rect.bottom > vh - bottomZone) {
+            const overflow = rect.bottom - (vh - bottomZone);
+            const ratio = Math.max(0, Math.min(1, overflow / (bottomZone + rect.height * 0.45)));
+            const scale = 1 - ratio * 0.065;
+            const stretchY = 1 + ratio * 0.03;
+            const translateY = ratio * 18;
+            const rotateX = -ratio * 8;
+            const opacity = 1 - ratio * 0.35;
+
+            card.style.transformOrigin = 'center bottom';
+            card.style.opacity = opacity.toFixed(3);
+            card.style.transform = `perspective(900px) translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)}, ${(scale * stretchY).toFixed(4)}) rotateX(${rotateX.toFixed(2)}deg)`;
+          } else {
+            card.style.transformOrigin = 'center center';
+            card.style.opacity = '1';
+            card.style.transform = 'perspective(900px) translate3d(0, 0, 0) scale(1) rotateX(0deg)';
+          }
+        });
+
+        if (Math.abs(scrollVelocity) > 0.25) {
+          rafScheduled = true;
+          requestAnimationFrame(updateSuction);
+        }
+      }
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!rafScheduled) {
+            rafScheduled = true;
+            requestAnimationFrame(updateSuction);
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('resize', () => {
+        if (!rafScheduled) {
+          rafScheduled = true;
+          requestAnimationFrame(updateSuction);
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 4. POP-UP: VORSCHLÄGE MIT EIGENEM DESIGN, RANKING (1–5) & IDEEN-KACHELN
+     * =========================================================================
+     */
+    function initVotingAndBrainstorming() {
+      const modal = document.getElementById('voting-modal');
+      const openBtn = document.getElementById('open-modal-btn');
+      const closeBtn = document.getElementById('close-modal-btn');
+      const doneBtn = document.getElementById('done-modal-btn');
+      const proposalsContainer = document.getElementById('proposals-container');
+      const ideaForm = document.getElementById('idea-form');
+      const ideaInput = document.getElementById('idea-input');
+      const ideasList = document.getElementById('ideas-list');
+      const copySummaryBtn = document.getElementById('copy-summary-btn');
+      const copySummaryLabel = document.getElementById('copy-summary-label');
+      const savedSummaryHint = document.getElementById('saved-summary-hint');
+      const statusBadge2027 = document.getElementById('status-badge-2027');
+
+      // Gespeicherte Bewertungen laden
+      function loadRatings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.RATINGS);
+          return raw ? JSON.parse(raw) : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveRatings(ratings) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.RATINGS, JSON.stringify(ratings));
+        } catch (err) {
+          console.warn('localStorage Schreibfehler:', err);
+        }
+      }
+
+      // Gespeicherte eigene Ideen dauerhaft aus localStorage laden
+      function loadIdeas() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.IDEAS);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          return parsed.map((item, idx) =>
+            typeof item === 'string'
+              ? { id: `idea_legacy_${idx}_${item.slice(0, 8)}`, text: item }
+              : item
+          );
+        } catch {
+          return [];
+        }
+      }
+
+      function saveIdeas(ideas) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.IDEAS, JSON.stringify(ideas));
+        } catch (err) {
+          console.warn('localStorage Schreibfehler:', err);
+        }
+      }
+
+      let ratings = loadRatings();
+      let ideas = loadIdeas();
+
+      // Alle laufenden Audio-Player pausieren (damit nie zwei Hörproben gleichzeitig laufen)
+      function pauseAllAudios(exceptAudio = null) {
+        modal.querySelectorAll('audio').forEach((audioEl) => {
+          if (audioEl !== exceptAudio && !audioEl.paused) {
+            audioEl.pause();
+          }
+        });
+      }
+
+      // Hilfsfunktion: 1–5 Bewertungsleiste für dunkle oder helle Kacheln rendern
+      function renderRatingBar(itemId, currentRating, isDarkCard) {
+        const labelText = currentRating ? RATING_LABELS[currentRating] : 'Noch nicht bewertet';
+        const buttonsHtml = [1, 2, 3, 4, 5]
+          .map((score) => {
+            const isSelected = Number(currentRating) === score;
+            let btnStyle = '';
+
+            if (isDarkCard) {
+              btnStyle = isSelected
+                ? 'bg-gold-400 text-stone-950 border-gold-300 shadow-md shadow-gold-400/25 font-bold scale-[1.03]'
+                : 'bg-white/10 hover:bg-white/20 text-stone-200 border-white/15';
+            } else {
+              btnStyle = isSelected
+                ? 'bg-pine-800 text-cream-50 border-pine-800 shadow-sm font-bold scale-[1.03]'
+                : 'bg-white hover:bg-cream-200/70 text-pine-900 border-stone-300/80';
+            }
+
+            return `
+              <button
+                type="button"
+                data-rate-id="${itemId}"
+                data-rate-value="${score}"
+                aria-pressed="${isSelected}"
+                title="${RATING_LABELS[score]}"
+                class="min-h-[44px] rounded-xl border text-sm transition cursor-pointer flex items-center justify-center ${btnStyle}"
+              >
+                ${score}
+              </button>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="pt-4 mt-4 border-t ${isDarkCard ? 'border-white/15' : 'border-stone-200/90'}">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-medium ${isDarkCard ? 'text-stone-300' : 'text-stone-600'}">
+                Deine Bewertung:
+              </span>
+              <span class="text-xs font-semibold ${
+                currentRating
+                  ? isDarkCard
+                    ? 'text-gold-300'
+                    : 'text-pine-800'
+                  : isDarkCard
+                    ? 'text-stone-400'
+                    : 'text-stone-400'
+              }">
+                ${labelText}
+              </span>
+            </div>
+            <div class="grid grid-cols-5 gap-2">
+              ${buttonsHtml}
+            </div>
+            <div class="flex justify-between text-[11px] mt-1.5 ${isDarkCard ? 'text-stone-400' : 'text-stone-500'}">
+              <span>1 = Muss nicht sein</span>
+              <span>5 = Oh, auf jeden Fall!</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Rendert die 3 Hauptvorschläge mit ihrem jeweils eigenen Markendesign (ohne Text-Leseproben)
+      function renderProposals() {
+        proposalsContainer.innerHTML = CONFIG.VORSCHLAEGE.map((item) => {
+          const currentRating = ratings[item.id] || 0;
+
+          // 1. DESIGN: DIE DREI ??? (Tiefschwarz + Weiß, Blau, Rot & gestreckte Condensed-Typo)
+          if (item.id === 'drei_fragezeichen') {
+            return `
+              <article class="relative overflow-hidden rounded-3xl bg-[#0B0B0E] text-white border border-zinc-800 p-5 sm:p-7 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] uppercase tracking-widest text-zinc-300 font-semibold">
+                    <span>Rocky Beach Klassiker</span>
+                  </div>
+                  <!-- Ikonische drei Fragezeichen: Weiß (Justus), Blau (Peter), Rot (Bob) -->
+                  <div class="ddf-question-marks flex items-center gap-1.5 text-2xl sm:text-3xl font-bold select-none" aria-hidden="true">
+                    <span class="text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.35)]">?</span>
+                    <span class="text-[#2563EB] drop-shadow-[0_0_8px_rgba(37,99,235,0.45)]">?</span>
+                    <span class="text-[#DC2626] drop-shadow-[0_0_8px_rgba(220,38,38,0.45)]">?</span>
+                  </div>
+                </div>
+
+                <h3 class="font-condensed uppercase tracking-wide text-2xl sm:text-3xl font-bold text-white mb-1">
+                  ${item.titel}
+                </h3>
+                <p class="text-xs sm:text-sm text-zinc-400 mb-5">
+                  ${item.untertitel}
+                </p>
+
+                <!-- Hörprobe -->
+                <div class="rounded-2xl bg-zinc-900/95 border border-zinc-800 p-3.5">
+                  <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                    <span class="inline-flex items-center gap-1.5 font-medium text-zinc-200">
+                      <span class="w-2 h-2 rounded-full bg-[#DC2626]"></span>
+                      Hörprobe anhören
+                    </span>
+                    <span class="text-[11px] text-zinc-500">MP3</span>
+                  </div>
+                  <audio controls preload="none" src="${item.mp3Url}" class="w-full audio-dark">
+                    Dein Browser unterstützt das Audio-Element nicht.
+                  </audio>
+                </div>
+
+                ${renderRatingBar(item.id, currentRating, true)}
+              </article>
+            `;
+          }
+
+          // 2. DESIGN: HOT ROMANCE (Tiefes Schwarz/Dunkelrot, Kerzengold, sinnliche Lichtstimmung)
+          if (item.id === 'hot_romans') {
+            return `
+              <article
+                class="relative overflow-hidden rounded-3xl text-rose-50 border border-rose-900/60 p-5 sm:p-7 shadow-lg"
+                style="background: radial-gradient(circle at 88% 15%, rgba(225, 29, 72, 0.28), transparent 45%), radial-gradient(circle at 12% 85%, rgba(217, 119, 6, 0.2), transparent 45%), linear-gradient(145deg, #16070B 0%, #260A13 55%, #120609 100%);"
+              >
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/25 text-[11px] uppercase tracking-widest text-rose-200 font-semibold">
+                    Dark &amp; Cozy Romance
+                  </span>
+                  <!-- Stilisiertes Rosen- & Kerzenlicht-Emblem -->
+                  <div class="w-9 h-9 rounded-full bg-rose-950/80 border border-amber-400/30 flex items-center justify-center text-amber-300 shadow-inner">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3 4 5.2 4 7.5a4 4 0 11-8 0C8 8.2 9.5 6 12 3z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 14.5v6.5m-3-3h6" />
+                    </svg>
+                  </div>
+                </div>
+
+                <h3 class="font-serif italic text-2xl sm:text-3xl font-semibold text-amber-100 mb-1">
+                  ${item.titel}
+                </h3>
+                <p class="text-xs sm:text-sm text-rose-200/80 mb-5">
+                  ${item.untertitel}
+                </p>
+
+                <!-- Hörprobe -->
+                <div class="rounded-2xl bg-black/40 border border-rose-500/20 p-3.5">
+                  <div class="flex items-center justify-between text-xs text-rose-200/80 mb-2">
+                    <span class="inline-flex items-center gap-1.5 font-medium text-amber-200">
+                      <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                      Hörprobe anhören
+                    </span>
+                    <span class="text-[11px] text-rose-300/60">MP3</span>
+                  </div>
+                  <audio controls preload="none" src="${item.mp3Url}" class="w-full audio-dark">
+                    Dein Browser unterstützt das Audio-Element nicht.
+                  </audio>
+                </div>
+
+                ${renderRatingBar(item.id, currentRating, true)}
+              </article>
+            `;
+          }
+
+          // 3. DESIGN: FERDINAND VON SCHIRACH (Reduzierte, sachliche Buch- & Gerichts-Ästhetik)
+          return `
+            <article class="relative overflow-hidden rounded-3xl bg-[#FAF9F6] text-stone-900 border border-stone-300 p-5 sm:p-7 shadow-sm">
+              <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-stone-200">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-stone-500 font-semibold">
+                  Literatur · Diskurs · Recht
+                </span>
+                <span class="font-serif text-lg font-semibold text-stone-400 select-none" aria-hidden="true">
+                  §
+                </span>
+              </div>
+
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-stone-950 tracking-tight mb-1.5">
+                ${item.titel}
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-600 mb-5">
+                ${item.untertitel}
+              </p>
+
+              <!-- Hörprobe -->
+              <div class="rounded-2xl bg-stone-100/90 border border-stone-200/90 p-3.5">
+                <div class="flex items-center justify-between text-xs text-stone-600 mb-2">
+                  <span class="inline-flex items-center gap-1.5 font-medium text-stone-800">
+                    <span class="w-2 h-2 rounded-full bg-stone-800"></span>
+                    Hörprobe anhören
+                  </span>
+                  <span class="text-[11px] text-stone-400">MP3</span>
+                </div>
+                <audio controls preload="none" src="${item.mp3Url}" class="w-full audio-light">
+                  Dein Browser unterstützt das Audio-Element nicht.
+                </audio>
+              </div>
+
+              ${renderRatingBar(item.id, currentRating, false)}
+            </article>
+          `;
+        }).join('');
+
+        // Audio-Player absichern (nur 1 Hörprobe gleichzeitig)
+        proposalsContainer.querySelectorAll('audio').forEach((audioEl) => {
+          audioEl.addEventListener('play', () => pauseAllAudios(audioEl));
+        });
+      }
+
+      /**
+       * Liest die eingegebene Idee aus und weist ein passendes, eigenständiges Buchcover-Design zu,
+       * das dennoch harmonisch in die Gesamtseite passt.
+       */
+      function getIdeaTheme(text) {
+        const lower = text.toLowerCase();
+
+        const themes = [
+          {
+            keywords: ['krimi', 'mord', 'detektiv', 'thriller', 'ermittl', 'sherlock', 'polizei', 'geheimnis', 'dunkel'],
+            badge: 'Krimi & Spannung',
+            isDark: true,
+            cardClass: 'bg-gradient-to-br from-slate-900 via-slate-800 to-zinc-900 text-slate-100 border-slate-700',
+            badgeClass: 'bg-amber-400/15 text-amber-300 border-amber-400/25',
+            titleClass: 'font-serif text-white',
+            icon: '🔍',
+          },
+          {
+            keywords: ['fantasy', 'magie', 'zauber', 'drache', 'elf', 'herr der ringe', 'harry potter', 'märchen', 'mittelalter'],
+            badge: 'Fantasy & Weltenbau',
+            isDark: true,
+            cardClass: 'bg-gradient-to-br from-[#172822] via-[#1F3A30] to-[#111E19] text-emerald-50 border-emerald-800/70',
+            badgeClass: 'bg-gold-400/20 text-gold-300 border-gold-400/30',
+            titleClass: 'font-serif text-gold-300',
+            icon: '✨',
+          },
+          {
+            keywords: ['sci-fi', 'science', 'weltall', 'sterne', 'zukunft', 'raumschiff', 'planet', 'dystopie', 'ki', 'roboter'],
+            badge: 'Sci-Fi & Kosmos',
+            isDark: true,
+            cardClass: 'bg-gradient-to-br from-[#0D1326] via-[#16213E] to-[#0B1020] text-indigo-50 border-indigo-800/70',
+            badgeClass: 'bg-sky-400/15 text-sky-300 border-sky-400/25',
+            titleClass: 'font-sans tracking-tight text-white',
+            icon: '🌌',
+          },
+          {
+            keywords: ['liebe', 'romantik', 'romance', 'herz', 'hochzeit', 'gefühl', 'paar', 'knistern'],
+            badge: 'Romantik & Gefühl',
+            isDark: true,
+            cardClass: 'bg-gradient-to-br from-[#2B1019] via-[#3B1522] to-[#1E0B12] text-rose-50 border-rose-800/60',
+            badgeClass: 'bg-rose-400/15 text-rose-200 border-rose-400/25',
+            titleClass: 'font-serif italic text-rose-100',
+            icon: '🕯️',
+          },
+          {
+            keywords: ['klassiker', 'geschichte', 'historisch', 'goethe', 'literatur', 'biografie', 'philosophie', 'roman'],
+            badge: 'Literatur & Klassiker',
+            isDark: false,
+            cardClass: 'bg-gradient-to-br from-[#FAF6EE] to-[#F1E8D8] text-stone-900 border-amber-800/25',
+            badgeClass: 'bg-amber-900/10 text-amber-900 border-amber-900/20',
+            titleClass: 'font-serif text-stone-900',
+            icon: '📖',
+          },
+          {
+            keywords: ['humor', 'lustig', 'komödie', 'satire', 'witz', 'cabaret', 'comedy', 'lachen'],
+            badge: 'Humor & Leichtigkeit',
+            isDark: false,
+            cardClass: 'bg-gradient-to-br from-[#FFFBEB] to-[#FEF3C7] text-stone-900 border-amber-300',
+            badgeClass: 'bg-amber-500/15 text-amber-900 border-amber-500/25',
+            titleClass: 'font-serif text-stone-900',
+            icon: '☀️',
+          },
+          {
+            keywords: ['reise', 'natur', 'meer', 'berge', 'nord', 'skandinavien', 'wald', 'abenteuer', 'inseln'],
+            badge: 'Reise & Natur',
+            isDark: false,
+            cardClass: 'bg-gradient-to-br from-[#F2F7F4] to-[#E3EFE8] text-pine-900 border-pine-700/25',
+            badgeClass: 'bg-pine-800/10 text-pine-800 border-pine-800/20',
+            titleClass: 'font-serif text-pine-900',
+            icon: '🌲',
+          },
+          {
+            keywords: ['weihnacht', 'winter', 'advent', 'schnee', 'kamin', 'dezember', 'nikolaus'],
+            badge: 'Winter & Advent',
+            isDark: true,
+            cardClass: 'bg-gradient-to-br from-pine-900 via-pine-800 to-[#14291F] text-cream-50 border-gold-400/40',
+            badgeClass: 'bg-gold-400/20 text-gold-300 border-gold-400/30',
+            titleClass: 'font-serif text-gold-300',
+            icon: '❄️',
+          },
+        ];
+
+        const matched = themes.find((t) => t.keywords.some((kw) => lower.includes(kw)));
+        if (matched) return matched;
+
+        // Deterministisches eigenes Design anhand des Text-Hashes für alle weiteren Ideen
+        const fallbackThemes = [
+          {
+            badge: 'Eigener Hörwunsch · Edition I',
+            isDark: false,
+            cardClass: 'bg-gradient-to-br from-cream-50 to-cream-200/80 text-pine-900 border-gold-500/40',
+            badgeClass: 'bg-gold-500/15 text-gold-600 border-gold-500/25',
+            titleClass: 'font-serif text-pine-900',
+            icon: '🎧',
+          },
+          {
+            badge: 'Eigener Hörwunsch · Edition II',
+            isDark: true,
+            cardClass: 'bg-gradient-to-br from-[#1E242B] to-[#14181D] text-stone-100 border-stone-700',
+            badgeClass: 'bg-gold-400/15 text-gold-300 border-gold-400/25',
+            titleClass: 'font-serif text-cream-50',
+            icon: '🎙️',
+          },
+          {
+            badge: 'Eigener Hörwunsch · Edition III',
+            isDark: false,
+            cardClass: 'bg-gradient-to-br from-[#F7F2F5] to-[#EDE3E9] text-stone-900 border-stone-300',
+            badgeClass: 'bg-stone-800/10 text-stone-800 border-stone-800/15',
+            titleClass: 'font-serif text-stone-900',
+            icon: '✨',
+          },
+        ];
+
+        let hash = 0;
+        for (let i = 0; i < text.length; i++) {
+          hash = (hash * 31 + text.charCodeAt(i)) % fallbackThemes.length;
+        }
+        return fallbackThemes[Math.abs(hash)];
+      }
+
+      // Rendert eigene Ideen als große, gleichwertige Kacheln inkl. 1–5-Bewertung
+      function renderIdeas() {
+        if (ideas.length === 0) {
+          ideasList.innerHTML = `
+            <div class="rounded-3xl border border-dashed border-cream-300 bg-cream-100/60 p-6 text-center text-xs sm:text-sm text-stone-500">
+              Noch keine eigenen Ideen eingetragen – füge oben deinen ersten Vorschlag hinzu.
+            </div>
+          `;
+          return;
+        }
+
+        ideasList.innerHTML = ideas
+          .map((idea) => {
+            const theme = getIdeaTheme(idea.text);
+            const currentRating = ratings[idea.id] || 0;
+
+            return `
+              <article class="relative rounded-3xl border p-5 sm:p-7 shadow-sm transition ${theme.cardClass}">
+                <div class="flex items-start justify-between gap-3 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] uppercase tracking-wider font-semibold ${theme.badgeClass}">
+                    <span>${theme.icon}</span>
+                    <span>${theme.badge}</span>
+                  </span>
+
+                  <button
+                    type="button"
+                    data-delete-idea-id="${idea.id}"
+                    aria-label="Idee entfernen"
+                    title="Idee entfernen"
+                    class="min-w-[36px] min-h-[36px] rounded-xl flex items-center justify-center transition cursor-pointer ${
+                      theme.isDark
+                        ? 'text-white/50 hover:text-white hover:bg-white/10'
+                        : 'text-stone-400 hover:text-red-700 hover:bg-black/5'
+                    }"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+
+                <h4 class="text-xl sm:text-2xl font-semibold leading-snug ${theme.titleClass}">
+                  ${escapeHtml(idea.text)}
+                </h4>
+
+                ${renderRatingBar(idea.id, currentRating, theme.isDark)}
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Aktualisiert die Zusammenfassung auf der Zeitstrahl-Hauptseite
+      function updateMainPageSummary() {
+        const ratedProposals = CONFIG.VORSCHLAEGE.filter((v) => ratings[v.id]).length;
+        const totalProposals = CONFIG.VORSCHLAEGE.length;
+        const ideaCount = ideas.length;
+
+        if (savedSummaryHint) {
+          savedSummaryHint.textContent = `${ratedProposals}/${totalProposals} bewertet · ${ideaCount} eigene ${
+            ideaCount === 1 ? 'Idee' : 'Ideen'
+          }`;
+        }
+
+        if (statusBadge2027) {
+          if (ratedProposals > 0 || ideaCount > 0) {
+            statusBadge2027.textContent = `${ratedProposals} Bewertungen · ${ideaCount} Ideen gespeichert`;
+          } else {
+            statusBadge2027.textContent = 'Noch kein festes Thema gesetzt';
+          }
+        }
+      }
+
+      // Event-Delegation im Modal für 1–5 Bewertungen und Idee-Löschen
+      modal.addEventListener('click', (e) => {
+        const rateBtn = e.target.closest('[data-rate-id]');
+        if (rateBtn) {
+          const itemId = rateBtn.getAttribute('data-rate-id');
+          const score = Number(rateBtn.getAttribute('data-rate-value'));
+          ratings[itemId] = score;
+          saveRatings(ratings);
+          renderProposals();
+          renderIdeas();
+          updateMainPageSummary();
+          return;
+        }
+
+        const deleteBtn = e.target.closest('[data-delete-idea-id]');
+        if (deleteBtn) {
+          const deleteId = deleteBtn.getAttribute('data-delete-idea-id');
+          ideas = ideas.filter((item) => item.id !== deleteId);
+          delete ratings[deleteId];
+          saveIdeas(ideas);
+          saveRatings(ratings);
+          renderIdeas();
+          updateMainPageSummary();
+        }
+      });
+
+      // Neue Idee hinzufügen
+      ideaForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = ideaInput.value.trim();
+        if (!text) return;
+
+        const newIdea = {
+          id: `idea_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          text,
+        };
+
+        ideas.unshift(newIdea);
+        saveIdeas(ideas);
+        ideaInput.value = '';
+        renderIdeas();
+        updateMainPageSummary();
+      });
+
+      // Auswahl & Ideen in die Zwischenablage kopieren (iframe-sicher via execCommand)
+      copySummaryBtn.addEventListener('click', () => {
+        const lines = ['🎄 Hörbuch-Adventskalender 2027 – Meine Auswahl:', ''];
+        CONFIG.VORSCHLAEGE.forEach((v) => {
+          const r = ratings[v.id] ? RATING_LABELS[ratings[v.id]] : 'Noch nicht bewertet';
+          lines.push(`• ${v.titel}: ${r}`);
+        });
+
+        if (ideas.length > 0) {
+          lines.push('', '💡 Eigene Ideen:');
+          ideas.forEach((idea) => {
+            const r = ratings[idea.id] ? ` (${RATING_LABELS[ratings[idea.id]]})` : '';
+            lines.push(`• ${idea.text}${r}`);
+          });
+        }
+
+        const textarea = document.createElement('textarea');
+        textarea.value = lines.join('\n');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          copySummaryLabel.textContent = 'Kopiert!';
+          setTimeout(() => {
+            copySummaryLabel.textContent = 'Auswahl kopieren';
+          }, 2000);
+        } catch {
+          copySummaryLabel.textContent = 'Bitte manuell kopieren';
+        }
+        document.body.removeChild(textarea);
+      });
+
+      function openModal() {
+        renderProposals();
+        renderIdeas();
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        pauseAllAudios();
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      doneBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      renderProposals();
+      renderIdeas();
+      updateMainPageSummary();
+    }
+
+    /**
+     * =========================================================================
+     * 5. ANWENDUNG INITIALISIEREN
+     * =========================================================================
+     */
+    function bootstrapApp() {
+      initSnowflakes();
+      const authController = initAuth();
+      initLinksAndUnlockTimer();
+      initScrollSuction(authController);
+      initVotingAndBrainstorming();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+  </script>
+</body>
+</html>
