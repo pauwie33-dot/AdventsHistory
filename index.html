@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hörbuch-Adventskalender – Rückblick & Ausblick</title>
+
+  <!-- Tailwind CSS für modernes, responsives Layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Typografie: Lora (literarische Überschriften), Inter (klare UI) & Oswald (Condensed für Die drei ???) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+            condensed: ['Oswald', 'Impact', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FCFBF9',
+              100: '#F7F3EC',
+              200: '#EFE8DC',
+              300: '#E2D6C3',
+            },
+            pine: {
+              700: '#274C3A',
+              800: '#1D3B2D',
+              900: '#13291F',
+            },
+            gold: {
+              300: '#E5C98B',
+              400: '#CFA855',
+              500: '#B58932',
+              600: '#946D22',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Ruhiger, dezent weihnachtlicher Hintergrund */
+    body {
+      background-color: #F7F3EC;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(181, 137, 50, 0.09), transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(29, 59, 45, 0.08), transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(181, 137, 50, 0.07), transparent 52%);
+      color: #1F2421;
+      overflow-x: hidden;
+    }
+
+    /* Dezente, ruhige Schneeflocken / Lichtpunkte im Hintergrund */
+    .snowflake {
+      position: fixed;
+      top: -12px;
+      border-radius: 9999px;
+      background: rgba(181, 137, 50, 0.28);
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10px) translateX(0px);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(105vh) translateX(18px);
+        opacity: 0;
+      }
+    }
+
+    /* Sanftes Einblenden für Modals */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    /* Dezente Scrollbar im Pop-up */
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: #F7F3EC;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: #D6C7B2;
+      border-radius: 9999px;
+    }
+
+    /* Audio-Player optisch harmonisieren */
+    audio {
+      height: 40px;
+      border-radius: 9999px;
+    }
+
+    audio.audio-dark {
+      color-scheme: dark;
+    }
+
+    audio.audio-light {
+      color-scheme: light;
+    }
+
+    /* ===================================================================== */
+    /* LIQUID-GLASS-KEYPAD & ÜBERGANGS-ANIMATIONEN (MINIMALISTISCH & WEICH)   */
+    /* ===================================================================== */
+    .glass-panel {
+      position: relative;
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(252, 251, 249, 0.56) 100%
+      );
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 24px 60px -18px rgba(24, 28, 26, 0.12),
+        0 2px 10px -2px rgba(24, 28, 26, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-key {
+      position: relative;
+      overflow: hidden;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      --spec-x: 35%;
+      --spec-y: 25%;
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.82) 0%,
+        rgba(255, 255, 255, 0.48) 100%
+      );
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      outline: 1px solid rgba(31, 36, 33, 0.09);
+      box-shadow:
+        0 6px 16px -6px rgba(24, 28, 26, 0.1),
+        0 1px 3px rgba(24, 28, 26, 0.05),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+        inset 0 -1px 2px rgba(24, 28, 26, 0.05);
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s ease,
+        outline-color 0.28s ease,
+        background 0.28s ease;
+    }
+
+    /* Feine Lichtkante oben */
+    .glass-key::before {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      background: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.12) 45%,
+        rgba(255, 255, 255, 0.32) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Dezente, farblose Spekular-Reflexion */
+    .glass-key::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle 48px at var(--spec-x) var(--spec-y),
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(255, 255, 255, 0.18) 45%,
+        transparent 75%
+      );
+      opacity: 0.55;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+
+    .glass-key:hover {
+      transform: translateY(-1px);
+      outline-color: rgba(31, 36, 33, 0.18);
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(255, 255, 255, 0.64) 100%
+      );
+      box-shadow:
+        0 10px 22px -6px rgba(24, 28, 26, 0.13),
+        0 2px 6px rgba(24, 28, 26, 0.06),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1);
+    }
+
+    .glass-key:hover::after {
+      opacity: 0.95;
+    }
+
+    .glass-key.is-tapped {
+      transform: scale(0.94);
+      outline-color: rgba(31, 36, 33, 0.24);
+      box-shadow:
+        0 2px 6px rgba(24, 28, 26, 0.08),
+        inset 0 1.5px 4px rgba(24, 28, 26, 0.09),
+        inset 0 0 14px rgba(255, 255, 255, 0.95);
+    }
+
+    /* Reine, kristallklare Glas-Lichtwelle beim Antippen */
+    .glass-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.35) 45%,
+        rgba(255, 255, 255, 0) 75%
+      );
+      animation: glassRippleAnim 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes glassRippleAnim {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(2.4);
+        opacity: 0;
+      }
+    }
+
+    /* Minimalistische Glas PIN-Punkte */
+    .pin-dot {
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.24s ease,
+        border-color 0.24s ease,
+        box-shadow 0.24s ease;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid rgba(31, 36, 33, 0.2);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    .pin-dot.is-filled {
+      transform: scale(1.18);
+      background: #1F2421;
+      border-color: #1F2421;
+      box-shadow: 0 2px 8px rgba(31, 36, 33, 0.22);
+    }
+
+    .pin-dot.is-success {
+      transform: scale(1.24);
+      background: #1D3B2D;
+      border-color: #1D3B2D;
+      box-shadow: 0 0 14px rgba(29, 59, 45, 0.32);
+    }
+
+    .pin-dot.is-error {
+      background-color: #B91C1C;
+      border-color: #991B1B;
+      box-shadow: 0 0 10px rgba(185, 28, 28, 0.35);
+    }
+
+    /* Schüttel-Animation bei falschem Code */
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .animate-pin-shake {
+      animation: pinShake 0.34s ease-in-out;
+    }
+
+    /* Elegantes, schwereloses Gleiten & Ausblenden des PIN-Fensters */
+    @keyframes pinGlideOut {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(0, -64px, 0) scale(0.95);
+      }
+    }
+
+    .pin-fly-away {
+      pointer-events: none !important;
+      animation: pinGlideOut 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Weltall-Zoom-Bühne & nach oben ausfadender Horizont-Rahmen */
+    .timeline-world-stage {
+      transform-origin: 50% 14%;
+      will-change: transform, opacity;
+    }
+
+    .space-zoom-frame {
+      position: absolute;
+      inset: -14px;
+      border-radius: 36px;
+      border: 1px solid rgba(31, 36, 33, 0.12);
+      background: radial-gradient(
+        ellipse at 50% 10%,
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(255, 255, 255, 0.08) 55%,
+        transparent 100%
+      );
+      box-shadow: 0 20px 56px -18px rgba(24, 28, 26, 0.1);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* Zielpunkt-Impuls auf dem 2027er Zeitstrahl-Knoten nach der Landung */
+    @keyframes targetPulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(181, 137, 50, 0.68);
+        transform: scale(1);
+      }
+      55% {
+        box-shadow: 0 0 0 14px rgba(181, 137, 50, 0);
+        transform: scale(1.14);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(181, 137, 50, 0);
+        transform: scale(1);
+      }
+    }
+
+    .target-point-pulse {
+      animation: targetPulseRing 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Dynamischer Sog am oberen und unteren Bildschirmrand beim Scrollen */
+    .scroll-vortex-top,
+    .scroll-vortex-bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 76px;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .scroll-vortex-top {
+      top: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(247, 243, 236, 0.94) 0%,
+        rgba(247, 243, 236, 0.55) 45%,
+        rgba(247, 243, 236, 0) 100%
+      );
+    }
+
+    .scroll-vortex-bottom {
+      bottom: 0;
+      background: linear-gradient(
+        to top,
+        rgba(247, 243, 236, 0.94) 0%,
+        rgba(247, 243, 236, 0.55) 45%,
+        rgba(247, 243, 236, 0) 100%
+      );
+    }
+
+    .timeline-suction-card {
+      will-change: transform, opacity;
+      transform-origin: center center;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen font-sans antialiased selection:bg-gold-400/30 selection:text-pine-900">
+  <!-- Dezente, ruhige Lichtpunkte im Hintergrund -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. PASSWORTSCHUTZ VORAB (CODE: 0208 – LIQUID-GLASS-TASTENFELD)         -->
+  <!-- ===================================================================== -->
+  <section
+    id="login-screen"
+    class="fixed inset-0 z-40 flex items-center justify-center px-4 py-6 overflow-y-auto"
+  >
+    <div id="login-card" class="glass-panel w-full max-w-[372px] rounded-[34px] p-6 sm:p-8 text-center animate-fade-in">
+      <!-- Schlichtes, monochromes Schloss-Symbol -->
+      <div class="mx-auto mb-3.5 w-11 h-11 rounded-2xl bg-white/80 border border-stone-200/80 text-stone-700 flex items-center justify-center shadow-2xs">
+        <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+
+      <p class="text-[11px] font-medium uppercase tracking-[0.22em] text-stone-400 mb-1">
+        Hörbuch-Adventskalender
+      </p>
+      <h1 class="font-serif text-2xl font-semibold text-stone-900 mb-1">
+        Zugangscode
+      </h1>
+      <p class="text-xs text-stone-500 leading-relaxed mb-4">
+        Bitte vierstelligen Code eingeben
+      </p>
+
+      <!-- 4 Glas-Punkte als visuelle PIN-Anzeige -->
+      <div
+        id="pin-dots-wrapper"
+        class="flex items-center justify-center gap-4 mb-2 py-2"
+        aria-live="polite"
+        aria-label="PIN-Eingabestatus"
+      >
+        <span class="pin-dot w-3 h-3 rounded-full"></span>
+        <span class="pin-dot w-3 h-3 rounded-full"></span>
+        <span class="pin-dot w-3 h-3 rounded-full"></span>
+        <span class="pin-dot w-3 h-3 rounded-full"></span>
+      </div>
+
+      <!-- Status- / Fehlermeldung -->
+      <div class="min-h-[22px] mb-4 flex items-center justify-center">
+        <p id="login-error" class="hidden text-xs font-medium text-red-700 bg-white/90 border border-red-200/80 rounded-full py-0.5 px-3">
+          Code nicht korrekt
+        </p>
+        <p id="login-hint" class="text-[11px] text-stone-400">
+          Antippen oder Tastatur
+        </p>
+      </div>
+
+      <!-- 3x4 schlichte, monochrome Liquid-Glass-Zahlenkacheln -->
+      <div
+        id="glass-keypad"
+        class="grid grid-cols-3 gap-3 max-w-[282px] mx-auto"
+        role="group"
+        aria-label="Zahlenfeld zur PIN-Eingabe"
+      >
+        <button type="button" data-pin-digit="1" class="glass-key h-15 sm:h-16 rounded-[22px] flex items-center justify-center text-stone-800 cursor-pointer">
+          <span class="relative z-10 font-sans text-2xl font-normal tracking-tight tabular-nums leading-none">1</span>
+        </button>
+        <button type="button" data-pin-digit="2" class="glass-key h-15 sm:h-16 rounded-[22px] flex items-center justify-center text-stone-800 cursor-pointer">
+          <span class="relative z-10 font-sans text-2xl font-normal tracking-tight tabular-nums leading-none">2</span>
+        </button>
+        <button type="button" data-pin-digit="3" class="glass-key h-15 sm:h-16 rounded-[22px] flex items-center justify-center text-stone-800 cursor-pointer">
+          <span class="relative z-10 font-sans text-2xl font-normal tracking-tight tabular-nums leading-none">3</span>
+        </button>
+
+        <button type="button" data-pin-digit="4" class="glass-key h-15 sm:h-16 rounded-[22px] flex items-center justify-center text-stone-800 cursor-pointer">
+          <span class="relative z-10 font-sans text-2xl font-normal tracking-tight tabular-nums leading-none">4</span>
+        </button>
+        <button type="button" data-pin-digit="5" class="glass-key h-15 sm:h-16 rounded-[22px] flex items-center justify-center text-stone-800 cursor-pointer">
+          <span class="relative z-10 font-sans text-2xl font-normal tracking-tight tabular-nums leading-none">5</span>
+        </button>
+        <button type="button" data-pin-digit="6" class="glass-key h-15 sm:h-16 rounded-[22px] flex items-center justify-center text-stone-800 cursor-pointer">
+          <span class="relative z-10 font-sans text-2xl font-normal tracking-tight tabular-nums leading-none">6</span>
+        </button>
+
+        <button type="button" data-pin-digit="7" class="glass-key h-15 sm:h-16 rounded-[22px] flex items-center justify-center text-stone-800 cursor-pointer">
+          <span class="relative z-10 font-sans text-2xl font-normal tracking-tight tabular-nums leading-none">7</span>
+        </button>
+        <button type="button" data-pin-digit="8" class="glass-key h-15 sm:h-16 rounded-[22px] flex items-center justify-center text-stone-800 cursor-pointer">
+          <span class="relative z-10 font-sans text-2xl font-normal tracking-tight tabular-nums leading-none">8</span>
+        </button>
+        <button type="button" data-pin-digit="9" class="glass-key h-15 sm:h-16 rounded-[22px] flex items-center justify-center text-stone-800 cursor-pointer">
+          <span class="relative z-10 font-sans text-2xl font-normal tracking-tight tabular-nums leading-none">9</span>
+        </button>
+
+        <!-- Zurücksetzen-Kachel -->
+        <button
+          type="button"
+          data-pin-action="clear"
+          aria-label="Eingabe löschen"
+          title="Alle Ziffern löschen"
+          class="glass-key h-15 sm:h-16 rounded-[22px] flex items-center justify-center text-stone-500 hover:text-stone-800 cursor-pointer"
+        >
+          <span class="relative z-10 font-sans text-xs font-medium uppercase tracking-[0.16em]">C</span>
+        </button>
+
+        <!-- Ziffer 0 -->
+        <button type="button" data-pin-digit="0" class="glass-key h-15 sm:h-16 rounded-[22px] flex items-center justify-center text-stone-800 cursor-pointer">
+          <span class="relative z-10 font-sans text-2xl font-normal tracking-tight tabular-nums leading-none">0</span>
+        </button>
+
+        <!-- Rücktaste / Letzte Ziffer entfernen -->
+        <button
+          type="button"
+          data-pin-action="backspace"
+          aria-label="Letzte Ziffer löschen"
+          title="Letzte Ziffer löschen"
+          class="glass-key h-15 sm:h-16 rounded-[22px] flex items-center justify-center text-stone-500 hover:text-stone-800 cursor-pointer"
+        >
+          <svg class="relative z-10 w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HAUPTANSICHT: DEZENT WEIHNACHTLICHER VERTIKALER ZEITSTRAHL          -->
+  <!-- ===================================================================== -->
+  <main id="main-content" class="hidden relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+    <!-- Dynamische Sog-Ränder oben & unten beim Scrollen -->
+    <div id="scroll-vortex-top" class="scroll-vortex-top" aria-hidden="true"></div>
+    <div id="scroll-vortex-bottom" class="scroll-vortex-bottom" aria-hidden="true"></div>
+
+    <!-- Zoombare Welt-Bühne für den Landeanflug aus dem Weltall -->
+    <div id="timeline-world-stage" class="timeline-world-stage relative">
+      <!-- Ausfadender Horizont-Rahmen während des Weltall-Zooms -->
+      <div id="space-zoom-frame" class="space-zoom-frame hidden" aria-hidden="true"></div>
+
+      <!-- Dezente Kopfzeile -->
+      <header class="timeline-suction-card text-center mb-12 sm:mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-50/90 border border-cream-300/90 text-xs font-medium text-pine-800 shadow-xs mb-4">
+          <svg class="w-3.5 h-3.5 text-gold-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <span>Dein persönlicher Hörbuch-Begleiter</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-pine-900 tracking-tight mb-3">
+          Hörbuch-Adventskalender
+        </h1>
+        <p class="text-stone-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          Vom gemeinsamen Hörabenteuer 2026 bis zur Ideenschmiede und dem nächsten Kapitel im Dezember 2027.
+        </p>
+      </header>
+
+      <!-- VERTIKALER ZEITSTRAHL (Von oben nach unten) -->
+      <div class="relative pl-8 sm:pl-12 space-y-10 sm:space-y-14">
+        <!-- Durchgehende vertikale Zeitstrahl-Linie -->
+        <div
+          aria-hidden="true"
+          class="absolute left-3.5 sm:left-5 top-4 bottom-4 w-0.5 bg-gradient-to-b from-pine-800 via-gold-500 to-cream-300 rounded-full"
+        ></div>
+
+        <!-- ================================================================= -->
+        <!-- KACHEL 1: ADVENTSKALENDER 2026                                    -->
+        <!-- ================================================================= -->
+        <article class="timeline-suction-card relative">
+          <!-- Zeitstrahl-Punkt -->
+          <div
+            aria-hidden="true"
+            class="absolute -left-8 sm:-left-12 top-6 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-pine-800 border-4 border-cream-100 text-gold-300 flex items-center justify-center shadow-sm"
+          >
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+
+          <div class="bg-cream-50/95 border border-cream-300/90 rounded-3xl p-5 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-pine-800 bg-pine-800/10 px-3 py-1 rounded-full">
+                Adventskalender 2026
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 bg-cream-200/70 px-3 py-1 rounded-full">
+                <svg class="w-3.5 h-3.5 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Hörzeit: ca. 3,5 Stunden
+              </span>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <!-- Kleines Hörbuch-Icon -->
+              <div class="shrink-0 w-12 h-12 rounded-2xl bg-pine-800 text-gold-300 flex items-center justify-center shadow-sm mt-0.5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-pine-900 mb-1.5">
+                  Die drei ??? – Nacht in Angst
+                </h2>
+                <p class="text-sm text-stone-600 leading-relaxed mb-4">
+                  24 Türchen voller Spannung, nächtlicher Museums-Atmosphäre und Ermittlergeist in Rocky Beach.
+                </p>
+
+                <!-- Dezenter Rücklink / Hinweis zum Adventskalender 2026 -->
+                <div class="pt-3 border-t border-cream-200 flex flex-wrap items-center justify-between gap-3">
+                  <span class="text-xs text-stone-500">
+                    Du kommst direkt vom Kalender 2026?
+                  </span>
+                  <a
+                    id="link-2026"
+                    href="https://pauwie33-dot.github.io/advent-fuer-emmi-26/"
+                    class="inline-flex items-center gap-1.5 text-xs font-medium text-pine-800 hover:text-gold-600 transition py-1"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    <span>Zurück zum Adventskalender 2026</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================================================================= -->
+        <!-- KACHEL 2: ADVENTSKALENDER 2027 (ABSTIMMUNG & BRAINSTORMING)       -->
+        <!-- ================================================================= -->
+        <article class="timeline-suction-card relative">
+          <!-- Zeitstrahl-Punkt (Gold hervorgehoben als aktive Station / Zielpunkt) -->
+          <div
+            id="timeline-dot-2027-active"
+            aria-hidden="true"
+            class="absolute -left-8 sm:-left-12 top-6 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-gold-500 border-4 border-cream-100 text-white flex items-center justify-center shadow-md shadow-gold-500/20"
+          >
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+
+          <div class="bg-cream-50 border-2 border-gold-400/60 rounded-3xl p-5 sm:p-8 shadow-md shadow-gold-500/5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-600 bg-gold-400/15 px-3 py-1 rounded-full">
+                Adventskalender 2027 · Planung
+              </span>
+              <span id="status-badge-2027" class="text-xs font-medium text-pine-800 bg-cream-200/80 px-3 py-1 rounded-full">
+                Noch kein festes Thema gesetzt
+              </span>
+            </div>
+
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-pine-900 mb-2">
+              Welches Hörbuch begleitet dich 2027?
+            </h2>
+            <p class="text-sm text-stone-600 leading-relaxed mb-6">
+              Noch steht das Thema für Dezember 2027 nicht fest. Hör dir drei erste Ideen als kurze Kostprobe an, bewerte deine Favoriten von 1 bis 5 und gestalte eigene Ideen-Kacheln.
+            </p>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <button
+                id="open-modal-btn"
+                type="button"
+                class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-pine-800 hover:bg-pine-700 active:scale-[0.99] text-cream-50 font-medium text-sm shadow-md shadow-pine-900/15 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                </svg>
+                <span>Zur Abstimmung &amp; Ideen</span>
+              </button>
+
+              <!-- Live-Anzeige über bereits gespeicherte Bewertungen/Ideen -->
+              <p id="saved-summary-hint" class="text-xs text-stone-500 text-center sm:text-right">
+                3 Hörproben &amp; Brainstorming verfügbar
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================================================================= -->
+        <!-- KACHEL 3: AUSBLICK / LINK ZUM ADVENTSKALENDER 2027 (ZEITGESTEUERT) -->
+        <!-- ================================================================= -->
+        <article class="timeline-suction-card relative">
+          <!-- Zeitstrahl-Punkt -->
+          <div
+            id="timeline-dot-2027-link"
+            aria-hidden="true"
+            class="absolute -left-8 sm:-left-12 top-6 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-cream-200 border-4 border-cream-100 text-stone-500 flex items-center justify-center shadow-sm transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+
+          <div
+            id="card-2027-link"
+            class="bg-cream-50/80 border border-cream-300 rounded-3xl p-5 sm:p-8 shadow-sm transition-all"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-stone-600 bg-cream-200/90 px-3 py-1 rounded-full">
+                Ausblick · 1. Dezember 2027
+              </span>
+              <span id="lock-status-pill" class="inline-flex items-center gap-1.5 text-xs font-medium text-amber-800 bg-amber-100/80 border border-amber-200 px-3 py-1 rounded-full">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <span>Noch verschlossen</span>
+              </span>
+            </div>
+
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-pine-900 mb-2">
+              Adventskalender 2027 öffnen
+            </h2>
+
+            <!-- GESPERRTER ZUSTAND (Vor dem 1. Dezember 2027, 00:00 Uhr) -->
+            <div id="locked-2027-container" class="space-y-4">
+              <p class="text-sm font-medium text-pine-900 bg-cream-200/70 border border-cream-300 rounded-2xl px-4 py-3 flex items-center gap-2.5">
+                <svg class="w-5 h-5 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Dieser Link wird erst freigeschaltet am 1. Dezember 2027.</span>
+              </p>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  class="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-stone-200/90 text-stone-400 text-sm font-medium cursor-not-allowed select-none"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                  <span>Zum Adventskalender 2027</span>
+                </button>
+
+                <span id="countdown-2027" class="text-xs text-stone-500"></span>
+              </div>
+            </div>
+
+            <!-- FREIGESCHALTETER ZUSTAND (Ab dem 2027-12-01, 00:00 Uhr) -->
+            <div id="unlocked-2027-container" class="hidden space-y-4">
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Es ist soweit! Das erste Türchen für 2027 wartet auf dich. Klicke auf den Button, um direkt zum neuen Hörbuch-Adventskalender zu wechseln.
+              </p>
+              <a
+                id="link-2027-active"
+                href="https://DEIN-LINK-ZUM-ADVENTSKALENDER-2027.example"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[48px] inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-pine-800 hover:bg-pine-700 text-cream-50 text-sm font-medium shadow-md shadow-pine-900/15 transition"
+              >
+                <span>Zum Adventskalender 2027</span>
+                <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Dezenter Footer -->
+      <footer class="timeline-suction-card mt-14 pt-6 border-t border-cream-300/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+        <span>Mit Vorfreude zusammengestellt für die Adventszeit</span>
+        <button
+          id="logout-btn"
+          type="button"
+          class="min-h-[40px] px-2 text-stone-500 hover:text-pine-800 underline underline-offset-4 transition cursor-pointer"
+        >
+          Seite wieder sperren
+        </button>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. POP-UP-FENSTER (MODAL): VORSCHLÄGE, RANKING (1–5) & BRAINSTORMING    -->
+  <!-- ===================================================================== -->
+  <div
+    id="voting-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-pine-900/60 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-3xl h-[94dvh] sm:h-auto sm:max-h-[92vh] flex flex-col bg-cream-50 border border-cream-300 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-in">
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-8 py-4 sm:py-5 bg-cream-100/95 border-b border-cream-300 flex items-start justify-between gap-4 shrink-0">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-gold-600">
+            Adventskalender 2027
+          </span>
+          <h2 id="modal-title" class="font-serif text-lg sm:text-2xl font-semibold text-pine-900">
+            Abstimmung &amp; eigene Ideen
+          </h2>
+        </div>
+
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Fenster schließen"
+          class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-stone-500 hover:text-pine-900 hover:bg-cream-200 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollbarer Inhalt -->
+      <div class="modal-scroll overflow-y-auto px-4 sm:px-8 py-5 sm:py-6 space-y-8 flex-1">
+        <!-- Kurze Einleitung -->
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Hör dir die drei kurzen Kostproben an und bewerte jeden Vorschlag von <strong class="font-semibold text-pine-900">1 („Muss nicht sein“)</strong> bis <strong class="font-semibold text-pine-900">5 („Oh, auf jeden Fall!“)</strong>. Alle Bewertungen und deine eigenen Ideenkacheln bleiben dauerhaft gespeichert.
+        </p>
+
+        <!-- Container für die 3 individuell gestalteten Vorschlagskategorien -->
+        <div id="proposals-container" class="space-y-6"></div>
+
+        <!-- =============================================================== -->
+        <!-- BRAINSTORMING-BEREICH UNTEN IM POP-UP (GROSSE IDEEN-KACHELN)    -->
+        <!-- =============================================================== -->
+        <section class="pt-7 border-t border-cream-300">
+          <div class="mb-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gold-600">
+              Deine eigenen Vorschläge
+            </span>
+            <h3 class="font-serif text-lg sm:text-xl font-semibold text-pine-900 mt-0.5 mb-1">
+              Eigene Ideen als Kachel hinzufügen
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Schreib ein Buch, ein Genre oder eine Stimmung hinein – jede Idee erhält automatisch ein passendes eigenes Design, bleibt dauerhaft gespeichert und kann genau wie die Vorschläge oben bewertet werden.
+            </p>
+          </div>
+
+          <!-- Eingabefeld + Button -->
+          <form id="idea-form" class="flex flex-col sm:flex-row gap-2.5 mb-6">
+            <label for="idea-input" class="sr-only">Eigene Idee eingeben</label>
+            <input
+              id="idea-input"
+              type="text"
+              maxlength="120"
+              placeholder="z. B. Nordischer Krimi, Magische Fantasy, Klassiker, Weltall …"
+              class="flex-1 min-h-[48px] px-4 py-3 rounded-2xl bg-white border border-cream-300 text-sm text-pine-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-gold-500/50 focus:border-gold-500 transition"
+            />
+            <button
+              type="submit"
+              class="min-h-[48px] px-5 py-3 rounded-2xl bg-pine-800 hover:bg-pine-700 active:scale-[0.99] text-cream-50 text-sm font-medium shadow-sm transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            >
+              <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Idee hinzufügen</span>
+            </button>
+          </form>
+
+          <!-- Liste der gespeicherten Ideen als große, eigenständig gestaltete Kacheln -->
+          <div id="ideas-list" class="grid grid-cols-1 gap-5"></div>
+        </section>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-4 sm:px-8 py-3.5 sm:py-4 bg-cream-100/95 border-t border-cream-300 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <button
+          id="copy-summary-btn"
+          type="button"
+          class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cream-200 hover:bg-cream-300/80 text-pine-900 text-xs font-medium transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-pine-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span id="copy-summary-label">Auswahl kopieren</span>
+        </button>
+
+        <button
+          id="done-modal-btn"
+          type="button"
+          class="min-h-[44px] px-6 py-2.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-cream-50 text-sm font-medium transition cursor-pointer"
+        >
+          Fertig &amp; schließen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: KONFIGURATION & LOGIK                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 0. ZENTRALE KONFIGURATION (HIER DEINE LINKS & MP3-URLS EINTRAGEN)
+     * =========================================================================
+     */
+    const CONFIG = {
+      // Zugangscode für den Startbildschirm
+      PASSWORT: '0208',
+
+      // Rücklink zum Adventskalender 2026
+      URL_ADVENTSKALENDER_2026: 'https://pauwie33-dot.github.io/advent-fuer-emmi-26/',
+
+      // Ziel-URL für den Adventskalender 2027 (wird ab 1. Dezember 2027 freigeschaltet)
+      URL_ADVENTSKALENDER_2027: 'https://DEIN-LINK-ZUM-ADVENTSKALENDER-2027.example',
+
+      // Freischalt-Zeitpunkt: 1. Dezember 2027, 00:00 Uhr (lokale Zeit)
+      UNLOCK_DATE_ISO: '2027-12-01T00:00:00',
+
+      // GitHub-MP3-Links für die drei Hörproben im Pop-up
+      MP3_URL_DREI_FRAGEZEICHEN: 'https://DEIN-GITHUB-LINK.example/hoerprobe-drei-fragezeichen.mp3',
+      MP3_URL_HOT_ROMANS: 'https://DEIN-GITHUB-LINK.example/hoerprobe-hot-romance.mp3',
+      MP3_URL_SCHIRACH: 'https://DEIN-GITHUB-LINK.example/hoerprobe-schirach.mp3',
+    };
+
+    const STORAGE_KEYS = {
+      RATINGS: 'advent_begleiter_ratings_2027_v2',
+      IDEAS: 'advent_begleiter_ideas_2027_v2',
+    };
+
+    const RATING_LABELS = {
+      1: 'Muss nicht sein',
+      2: 'Eher weniger',
+      3: 'Klingt ganz gut',
+      4: 'Sehr gerne!',
+      5: 'Oh, auf jeden Fall!',
+    };
+
+    const PROPOSALS = [
+      {
+        id: 'drei_fragezeichen',
+        title: 'Nochmal „Die drei ???“',
+        subtitle: 'Detektiv-Klassiker · Rocky Beach',
+        mp3Url: CONFIG.MP3_URL_DREI_FRAGEZEICHEN,
+        audioTheme: 'dark',
+      },
+      {
+        id: 'hot_romans',
+        title: 'Hot Romance',
+        subtitle: 'Leidenschaft · Knistern & große Gefühle',
+        mp3Url: CONFIG.MP3_URL_HOT_ROMANS,
+        audioTheme: 'dark',
+      },
+      {
+        id: 'schirach',
+        title: 'Kurzgeschichten im Stil von Ferdinand von Schirach',
+        subtitle: 'Literarische Justiz- & Moralgeschichten',
+        mp3Url: CONFIG.MP3_URL_SCHIRACH,
+        audioTheme: 'light',
+      },
+    ];
+
+    /**
+     * =========================================================================
+     * 1. ANWENDUNGS-ZUSTAND (STATE) & LOCALSTORAGE-HELFER
+     * =========================================================================
+     */
+    const state = {
+      pinBuffer: '',
+      isUnlocking: false,
+      unlockAnimRafId: null,
+      ratings: {},
+      ideas: [], // Array von { id, text, rating, createdAt }
+    };
+
+    function loadPersistentState() {
+      try {
+        const rawRatings = localStorage.getItem(STORAGE_KEYS.RATINGS);
+        if (rawRatings) {
+          const parsed = JSON.parse(rawRatings);
+          if (parsed && typeof parsed === 'object') {
+            state.ratings = parsed;
+          }
+        }
+      } catch (err) {
+        console.warn('Bewertungen konnten nicht geladen werden:', err);
+      }
+
+      try {
+        const rawIdeas = localStorage.getItem(STORAGE_KEYS.IDEAS);
+        if (rawIdeas) {
+          const parsedIdeas = JSON.parse(rawIdeas);
+          if (Array.isArray(parsedIdeas)) {
+            state.ideas = parsedIdeas
+              .map((item, idx) => {
+                if (typeof item === 'string') {
+                  return {
+                    id: `idea_legacy_${idx}_${Date.now()}`,
+                    text: item,
+                    rating: 0,
+                    createdAt: Date.now(),
+                  };
+                }
+                if (item && typeof item.text === 'string') {
+                  return {
+                    id: item.id || `idea_${idx}_${Date.now()}`,
+                    text: item.text,
+                    rating: Number(item.rating) || 0,
+                    createdAt: item.createdAt || Date.now(),
+                  };
+                }
+                return null;
+              })
+              .filter(Boolean);
+          }
+        }
+      } catch (err) {
+        console.warn('Ideen konnten nicht geladen werden:', err);
+      }
+    }
+
+    function saveRatings() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.RATINGS, JSON.stringify(state.ratings));
+      } catch (err) {
+        console.warn('Bewertungen konnten nicht gespeichert werden:', err);
+      }
+    }
+
+    function saveIdeas() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.IDEAS, JSON.stringify(state.ideas));
+      } catch (err) {
+        console.warn('Ideen konnten nicht gespeichert werden:', err);
+      }
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /**
+     * =========================================================================
+     * 2. PIN-EINGABE (LIQUID GLASS) & ÜBERGANGS-ANIMATION AUS DEM WELTALL
+     * =========================================================================
+     */
+    function updatePinDots(mode = 'default') {
+      const dots = document.querySelectorAll('#pin-dots-wrapper .pin-dot');
+      dots.forEach((dot, idx) => {
+        dot.classList.remove('is-filled', 'is-success', 'is-error');
+        if (mode === 'error') {
+          dot.classList.add('is-error');
+        } else if (mode === 'success') {
+          dot.classList.add('is-success');
+        } else if (idx < state.pinBuffer.length) {
+          dot.classList.add('is-filled');
+        }
+      });
+    }
+
+    function spawnGlassRipple(buttonEl, clientX, clientY) {
+      if (!buttonEl) return;
+      const rect = buttonEl.getBoundingClientRect();
+      const x = typeof clientX === 'number' && clientX > 0 ? clientX - rect.left : rect.width / 2;
+      const y = typeof clientY === 'number' && clientY > 0 ? clientY - rect.top : rect.height / 2;
+      const size = Math.max(rect.width, rect.height);
+
+      const ripple = document.createElement('span');
+      ripple.className = 'glass-ripple';
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      buttonEl.appendChild(ripple);
+
+      buttonEl.classList.add('is-tapped');
+      setTimeout(() => buttonEl.classList.remove('is-tapped'), 180);
+      setTimeout(() => ripple.remove(), 580);
+    }
+
+    function handlePinDigit(digit) {
+      if (state.isUnlocking) return;
+      if (state.pinBuffer.length >= CONFIG.PASSWORT.length) return;
+
+      const errorEl = document.getElementById('login-error');
+      const hintEl = document.getElementById('login-hint');
+      if (errorEl) errorEl.classList.add('hidden');
+      if (hintEl) hintEl.classList.remove('hidden');
+
+      state.pinBuffer += String(digit);
+      updatePinDots('default');
+
+      if (state.pinBuffer.length === CONFIG.PASSWORT.length) {
+        if (state.pinBuffer === CONFIG.PASSWORT) {
+          updatePinDots('success');
+          setTimeout(() => {
+            startPlayfulUnlockTransition();
+          }, 180);
+        } else {
+          const dotsWrapper = document.getElementById('pin-dots-wrapper');
+          updatePinDots('error');
+          if (errorEl) errorEl.classList.remove('hidden');
+          if (hintEl) hintEl.classList.add('hidden');
+          if (dotsWrapper) {
+            dotsWrapper.classList.remove('animate-pin-shake');
+            void dotsWrapper.offsetWidth;
+            dotsWrapper.classList.add('animate-pin-shake');
+          }
+          setTimeout(() => {
+            state.pinBuffer = '';
+            updatePinDots('default');
+          }, 480);
+        }
+      }
+    }
+
+    function handlePinAction(action) {
+      if (state.isUnlocking) return;
+      const errorEl = document.getElementById('login-error');
+      const hintEl = document.getElementById('login-hint');
+      if (errorEl) errorEl.classList.add('hidden');
+      if (hintEl) hintEl.classList.remove('hidden');
+
+      if (action === 'clear') {
+        state.pinBuffer = '';
+      } else if (action === 'backspace') {
+        state.pinBuffer = state.pinBuffer.slice(0, -1);
+      }
+      updatePinDots('default');
+    }
+
+    function startPlayfulUnlockTransition() {
+      if (state.isUnlocking) return;
+      state.isUnlocking = true;
+
+      const loginScreen = document.getElementById('login-screen');
+      const loginCard = document.getElementById('login-card');
+      const mainContent = document.getElementById('main-content');
+      const worldStage = document.getElementById('timeline-world-stage');
+      const spaceFrame = document.getElementById('space-zoom-frame');
+      const cards = Array.from(document.querySelectorAll('.timeline-suction-card'));
+
+      // PIN-Karte gleitet sanft nach oben weg
+      if (loginCard) {
+        loginCard.classList.add('pin-fly-away');
+      }
+
+      // Hauptansicht einblenden, sanft herausgezoomt für einen ruhigen Kamera-Anflug
+      if (mainContent) {
+        mainContent.classList.remove('hidden');
+      }
+      window.scrollTo(0, 0);
+
+      if (worldStage) {
+        worldStage.style.transform = 'perspective(1200px) scale(0.58) translate3d(0, 32px, 0)';
+        worldStage.style.opacity = '0';
+      }
+
+      if (spaceFrame) {
+        spaceFrame.classList.remove('hidden');
+        spaceFrame.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        spaceFrame.style.opacity = '0.75';
+      }
+
+      cards.forEach((card) => {
+        card.style.opacity = '0';
+        card.style.transform = 'perspective(1000px) translate3d(0, -68px, 0) rotateX(10deg) scale(0.93)';
+      });
+
+      const duration = 1420;
+      const startTime = performance.now();
+
+      // Seidige, harmonische Entschleunigungskurve (ohne abrupten Ruck)
+      function easeOutQuarticSmooth(t) {
+        const inv = 1 - t;
+        return 1 - inv * inv * inv * (1 - t * 0.35);
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5
+          ? 4 * t * t * t
+          : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function animateFrame(now) {
+        if (!state.isUnlocking) return;
+
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const worldEase = easeOutQuarticSmooth(progress);
+        const fadeEase = easeInOutCubic(Math.min(1, progress * 1.45));
+
+        // Welt-Bühne zoomt sanft und kontinuierlich heran
+        if (worldStage) {
+          const scale = 0.58 + 0.42 * worldEase;
+          const translateY = (1 - worldEase) * 32;
+          worldStage.style.transform = `perspective(1200px) scale(${scale.toFixed(4)}) translate3d(0, ${translateY.toFixed(2)}px, 0)`;
+          worldStage.style.opacity = fadeEase.toFixed(3);
+        }
+
+        // Äußerer Horizont-Rahmen gleitet schwerelos nach oben und fadet weich aus
+        if (spaceFrame) {
+          const frameLift = -Math.pow(progress, 1.35) * 140;
+          const frameScale = 1 + progress * 0.1;
+          const frameOpacity = Math.max(0, 0.75 * (1 - easeInOutCubic(Math.min(1, progress / 0.85))));
+          spaceFrame.style.transform = `translate3d(0, ${frameLift.toFixed(2)}px, 0) scale(${frameScale.toFixed(4)})`;
+          spaceFrame.style.opacity = frameOpacity.toFixed(3);
+        }
+
+        // Kacheln gleiten in einer sanften Welle von oben ins Bild
+        cards.forEach((card, index) => {
+          const staggerDelay = Math.min(0.24, index * 0.055);
+          const localP = Math.max(0, Math.min(1, (progress - staggerDelay) / (1 - staggerDelay)));
+          const cardEase = easeOutQuarticSmooth(localP);
+          const cardAlpha = easeInOutCubic(Math.min(1, localP * 1.35));
+
+          const dropY = -(1 - cardEase) * 68;
+          const tiltX = (1 - cardEase) * 10;
+          const cardScale = 0.93 + 0.07 * cardEase;
+
+          card.style.opacity = cardAlpha.toFixed(3);
+          card.style.transform = `perspective(1000px) translate3d(0, ${dropY.toFixed(2)}px, 0) rotateX(${tiltX.toFixed(2)}deg) scale(${cardScale.toFixed(4)})`;
+        });
+
+        if (progress < 1) {
+          state.unlockAnimRafId = requestAnimationFrame(animateFrame);
+        } else {
+          finishUnlockTransition(true);
+        }
+      }
+
+      // Login-Overlay ausblenden, sobald die Karte sanft nach oben ausgefaded ist
+      setTimeout(() => {
+        if (loginScreen && state.isUnlocking) {
+          loginScreen.classList.add('hidden');
+        }
+      }, 560);
+
+      state.unlockAnimRafId = requestAnimationFrame(animateFrame);
+    }
+
+    function finishUnlockTransition(withTargetPulse = false) {
+      if (state.unlockAnimRafId) {
+        cancelAnimationFrame(state.unlockAnimRafId);
+        state.unlockAnimRafId = null;
+      }
+      state.isUnlocking = false;
+
+      const loginScreen = document.getElementById('login-screen');
+      const loginCard = document.getElementById('login-card');
+      const mainContent = document.getElementById('main-content');
+      const worldStage = document.getElementById('timeline-world-stage');
+      const spaceFrame = document.getElementById('space-zoom-frame');
+      const targetDot = document.getElementById('timeline-dot-2027-active');
+      const cards = document.querySelectorAll('.timeline-suction-card');
+
+      if (loginScreen) loginScreen.classList.add('hidden');
+      if (loginCard) loginCard.classList.remove('pin-fly-away');
+      if (mainContent) mainContent.classList.remove('hidden');
+
+      if (worldStage) {
+        worldStage.style.transform = '';
+        worldStage.style.opacity = '1';
+      }
+
+      if (spaceFrame) {
+        spaceFrame.classList.add('hidden');
+        spaceFrame.style.transform = '';
+        spaceFrame.style.opacity = '0';
+      }
+
+      cards.forEach((card) => {
+        card.style.opacity = '1';
+        card.style.transform = '';
+      });
+
+      if (withTargetPulse && targetDot) {
+        targetDot.classList.remove('target-point-pulse');
+        void targetDot.offsetWidth;
+        targetDot.classList.add('target-point-pulse');
+      }
+
+      updateTimelineScrollSuction();
+    }
+
+    function initAuth() {
+      const loginScreen = document.getElementById('login-screen');
+      const mainContent = document.getElementById('main-content');
+      const keypad = document.getElementById('glass-keypad');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      // Beim Laden/Neuladen der Seite immer gesperrt starten und PIN anfordern
+      state.pinBuffer = '';
+      state.isUnlocking = false;
+      updatePinDots('default');
+      if (loginScreen) loginScreen.classList.remove('hidden');
+      if (mainContent) mainContent.classList.add('hidden');
+
+      // Klick- & Touch-Events sowie fließende Lichtreflexion für die Liquid-Glass-Kacheln
+      if (keypad) {
+        keypad.addEventListener('pointermove', (event) => {
+          const btn = event.target.closest('button.glass-key');
+          if (!btn) return;
+          const rect = btn.getBoundingClientRect();
+          const relX = ((event.clientX - rect.left) / rect.width) * 100;
+          const relY = ((event.clientY - rect.top) / rect.height) * 100;
+          btn.style.setProperty('--spec-x', `${relX.toFixed(1)}%`);
+          btn.style.setProperty('--spec-y', `${relY.toFixed(1)}%`);
+        });
+
+        keypad.addEventListener('click', (event) => {
+          const btn = event.target.closest('button[data-pin-digit], button[data-pin-action]');
+          if (!btn) return;
+
+          spawnGlassRipple(btn, event.clientX, event.clientY);
+
+          if (btn.dataset.pinDigit !== undefined) {
+            handlePinDigit(btn.dataset.pinDigit);
+          } else if (btn.dataset.pinAction) {
+            handlePinAction(btn.dataset.pinAction);
+          }
+        });
+      }
+
+      // Tastatur-Unterstützung (0–9, Backspace, Escape)
+      document.addEventListener('keydown', (event) => {
+        if (!loginScreen || loginScreen.classList.contains('hidden')) return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+        if (/^[0-9]$/.test(event.key)) {
+          event.preventDefault();
+          const matchingBtn = keypad?.querySelector(`button[data-pin-digit="${event.key}"]`);
+          if (matchingBtn) spawnGlassRipple(matchingBtn);
+          handlePinDigit(event.key);
+        } else if (event.key === 'Backspace') {
+          event.preventDefault();
+          const backBtn = keypad?.querySelector('button[data-pin-action="backspace"]');
+          if (backBtn) spawnGlassRipple(backBtn);
+          handlePinAction('backspace');
+        } else if (event.key === 'Escape' || event.key === 'Delete') {
+          event.preventDefault();
+          const clearBtn = keypad?.querySelector('button[data-pin-action="clear"]');
+          if (clearBtn) spawnGlassRipple(clearBtn);
+          handlePinAction('clear');
+        }
+      });
+
+      // Doppeltipp / Doppelklick irgendwo auf das Display überspringt laufende Einflug-Animation sofort
+      let lastTapTs = 0;
+      document.addEventListener('touchend', (event) => {
+        if (!state.isUnlocking) return;
+        if (event.target.closest('button')) return;
+        const now = Date.now();
+        if (now - lastTapTs < 320) {
+          finishUnlockTransition(true);
+        }
+        lastTapTs = now;
+      }, { passive: true });
+
+      document.addEventListener('dblclick', (event) => {
+        if (!state.isUnlocking) return;
+        if (event.target.closest('button')) return;
+        finishUnlockTransition(true);
+      });
+
+      // Seite wieder sperren
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          state.pinBuffer = '';
+          state.isUnlocking = false;
+          updatePinDots('default');
+          if (mainContent) mainContent.classList.add('hidden');
+          if (loginScreen) loginScreen.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 3. SCROLL-SOG-ANIMATION AM OBEREN & UNTEREN RAND DES ZEITSTRAHLS
+     * =========================================================================
+     */
+    function updateTimelineScrollSuction() {
+      if (state.isUnlocking) return;
+      const mainContent = document.getElementById('main-content');
+      if (!mainContent || mainContent.classList.contains('hidden')) return;
+
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const scrollY = window.scrollY || window.pageYOffset;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+
+      const topVortex = document.getElementById('scroll-vortex-top');
+      const bottomVortex = document.getElementById('scroll-vortex-bottom');
+      if (topVortex) topVortex.style.opacity = scrollY > 18 ? '1' : '0';
+      if (bottomVortex) bottomVortex.style.opacity = maxScroll - scrollY > 18 ? '1' : '0';
+
+      const cards = document.querySelectorAll('.timeline-suction-card');
+      const edgeZone = Math.min(150, vh * 0.2);
+
+      cards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+
+        // Am ganz oberen Scroll-Anschlag bleibt die oberste Kopfzeile völlig ruhig
+        if (scrollY <= 4 && rect.top >= 0 && rect.bottom <= vh) {
+          card.style.transform = '';
+          card.style.opacity = '1';
+          return;
+        }
+
+        let scale = 1;
+        let translateY = 0;
+        let opacity = 1;
+
+        // Oberer Rand: Kachel wird sanft nach oben eingesogen
+        if (rect.top < edgeZone && scrollY > 6) {
+          const ratio = Math.max(0, Math.min(1, (edgeZone - rect.top) / (edgeZone + rect.height * 0.45)));
+          scale = 1 - ratio * 0.085;
+          translateY = -ratio * 16;
+          opacity = 1 - ratio * 0.38;
+        }
+        // Unterer Rand: Kachel wird elastisch von unten herangezogen
+        else if (rect.bottom > vh - edgeZone && maxScroll - scrollY > 6) {
+          const ratio = Math.max(0, Math.min(1, (rect.bottom - (vh - edgeZone)) / (edgeZone + rect.height * 0.45)));
+          scale = 1 - ratio * 0.075;
+          translateY = ratio * 16;
+          opacity = 1 - ratio * 0.34;
+        }
+
+        if (scale === 1 && translateY === 0 && opacity === 1) {
+          card.style.transform = '';
+          card.style.opacity = '1';
+        } else {
+          card.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+          card.style.opacity = opacity.toFixed(3);
+        }
+      });
+    }
+
+    function initScrollSuction() {
+      let ticking = false;
+      const onScrollOrResize = () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            updateTimelineScrollSuction();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      };
+
+      window.addEventListener('scroll', onScrollOrResize, { passive: true });
+      window.addEventListener('resize', onScrollOrResize, { passive: true });
+    }
+
+    /**
+     * =========================================================================
+     * 4. ZEITGESTEUERTE FREISCHALTUNG FÜR 2027 (01.12.2027, 00:00 UHR)
+     * =========================================================================
+     */
+    function initLinksAndUnlockTimer() {
+      const link2026 = document.getElementById('link-2026');
+      const link2027Active = document.getElementById('link-2027-active');
+      if (link2026) link2026.href = CONFIG.URL_ADVENTSKALENDER_2026;
+      if (link2027Active) link2027Active.href = CONFIG.URL_ADVENTSKALENDER_2027;
+
+      const unlockDate = new Date(CONFIG.UNLOCK_DATE_ISO);
+      const lockedBox = document.getElementById('locked-2027-container');
+      const unlockedBox = document.getElementById('unlocked-2027-container');
+      const statusPill = document.getElementById('lock-status-pill');
+      const dot2027 = document.getElementById('timeline-dot-2027-link');
+      const card2027 = document.getElementById('card-2027-link');
+      const countdownEl = document.getElementById('countdown-2027');
+
+      function updateUnlockState() {
+        const now = new Date();
+        const isUnlocked = now.getTime() >= unlockDate.getTime();
+
+        if (isUnlocked) {
+          if (lockedBox) lockedBox.classList.add('hidden');
+          if (unlockedBox) unlockedBox.classList.remove('hidden');
+          if (statusPill) {
+            statusPill.className = 'inline-flex items-center gap-1.5 text-xs font-medium text-pine-800 bg-emerald-100/90 border border-emerald-200 px-3 py-1 rounded-full';
+            statusPill.innerHTML = `
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+              </svg>
+              <span>Freigeschaltet</span>
+            `;
+          }
+          if (dot2027) {
+            dot2027.className = 'absolute -left-8 sm:-left-12 top-6 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-pine-800 border-4 border-cream-100 text-gold-300 flex items-center justify-center shadow-md';
+          }
+          if (card2027) {
+            card2027.classList.add('border-pine-800/40', 'bg-cream-50');
+          }
+        } else {
+          if (lockedBox) lockedBox.classList.remove('hidden');
+          if (unlockedBox) unlockedBox.classList.add('hidden');
+
+          if (countdownEl) {
+            const diffMs = unlockDate.getTime() - now.getTime();
+            const daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+            countdownEl.textContent = daysLeft > 1
+              ? `Noch ${daysLeft} Tage bis zur Freischaltung`
+              : 'Morgen wird das erste Türchen freigeschaltet';
+          }
+        }
+      }
+
+      updateUnlockState();
+      setInterval(updateUnlockState, 30000);
+    }
+
+    /**
+     * =========================================================================
+     * 5. INDIVIDUELLE KACHEL-DESIGNS (VORSCHLÄGE & DYNAMISCHE IDEEN-KACHELN)
+     * =========================================================================
+     */
+    function renderRatingButtons(itemId, currentRating, themeMode) {
+      let html = '';
+      for (let score = 1; score <= 5; score++) {
+        const isActive = Number(currentRating) === score;
+        let btnClass = '';
+
+        if (themeMode === 'three_questions') {
+          btnClass = isActive
+            ? 'bg-red-600 text-white border-red-500 shadow-sm shadow-red-950/60 scale-[1.03]'
+            : 'bg-zinc-900/90 text-zinc-300 border-zinc-700 hover:border-blue-500 hover:text-white';
+        } else if (themeMode === 'hot_romance') {
+          btnClass = isActive
+            ? 'bg-gradient-to-r from-rose-700 to-amber-600 text-amber-50 border-amber-400/70 shadow-sm shadow-rose-950/60 scale-[1.03]'
+            : 'bg-[#220a12]/90 text-rose-200/85 border-rose-900/70 hover:border-amber-400/50 hover:text-amber-100';
+        } else if (themeMode === 'schirach') {
+          btnClass = isActive
+            ? 'bg-stone-900 text-white border-stone-900 shadow-xs scale-[1.03]'
+            : 'bg-white text-stone-700 border-stone-300 hover:border-stone-700 hover:text-stone-950';
+        } else {
+          btnClass = isActive
+            ? 'bg-pine-800 text-cream-50 border-pine-800 shadow-xs scale-[1.03]'
+            : 'bg-white/90 text-stone-700 border-stone-300/80 hover:border-pine-700 hover:text-pine-900';
+        }
+
+        html += `
+          <button
+            type="button"
+            data-rate-target="${escapeHtml(itemId)}"
+            data-score="${score}"
+            title="${score} – ${RATING_LABELS[score]}"
+            aria-label="Bewertung ${score} von 5: ${RATING_LABELS[score]}"
+            class="min-h-[42px] px-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer ${btnClass}"
+          >
+            ${score}
+          </button>
+        `;
+      }
+      return html;
+    }
+
+    function renderProposalCards() {
+      const container = document.getElementById('proposals-container');
+      if (!container) return;
+
+      container.innerHTML = PROPOSALS.map((proposal) => {
+        const currentRating = Number(state.ratings[proposal.id]) || 0;
+        const ratingText = currentRating
+          ? `${currentRating}/5 · ${RATING_LABELS[currentRating]}`
+          : 'Noch nicht bewertet';
+
+        // 1. DIE DREI ??? DESIGN (Schwarz, Weiß/Blau/Rot Fragezeichen, Condensed-Typo)
+        if (proposal.id === 'drei_fragezeichen') {
+          return `
+            <article class="relative overflow-hidden rounded-3xl bg-[#0B0C0E] border border-zinc-800 p-5 sm:p-7 text-white shadow-lg">
+              <!-- Dezentes ?-Wasserzeichen im Hintergrund -->
+              <div aria-hidden="true" class="pointer-events-none select-none absolute -right-3 -top-4 font-condensed font-bold text-[110px] leading-none tracking-tighter opacity-[0.07] flex gap-1">
+                <span class="text-white">?</span>
+                <span class="text-blue-500">?</span>
+                <span class="text-red-500">?</span>
+              </div>
+
+              <div class="relative z-10">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <!-- Ikonisches Drei-???-Emblem: Weiß (Justus), Blau (Peter), Rot (Bob) -->
+                  <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-zinc-900 border border-zinc-800">
+                    <span class="font-condensed font-bold text-xl leading-none tracking-tight text-white">?</span>
+                    <span class="font-condensed font-bold text-xl leading-none tracking-tight text-[#2563EB]">?</span>
+                    <span class="font-condensed font-bold text-xl leading-none tracking-tight text-[#DC2626]">?</span>
+                    <span class="ml-1.5 text-[11px] font-medium uppercase tracking-widest text-zinc-400">Rocky Beach</span>
+                  </div>
+
+                  <span class="text-xs font-medium px-3 py-1 rounded-full ${currentRating ? 'bg-red-600/20 text-red-300 border border-red-500/30' : 'bg-zinc-900 text-zinc-400 border border-zinc-800'}">
+                    ${ratingText}
+                  </span>
+                </div>
+
+                <h3 class="font-condensed uppercase tracking-wide text-2xl sm:text-3xl font-bold text-white mb-1">
+                  ${escapeHtml(proposal.title)}
+                </h3>
+                <p class="text-xs sm:text-sm text-zinc-400 mb-5">
+                  ${escapeHtml(proposal.subtitle)}
+                </p>
+
+                <!-- Hörprobe -->
+                <div class="bg-zinc-950/90 border border-zinc-800/90 rounded-2xl p-3.5 mb-5">
+                  <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                    <span class="font-medium text-zinc-200 flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                      Hörprobe abspielen
+                    </span>
+                    <span>MP3-Vorschau</span>
+                  </div>
+                  <audio controls preload="none" class="w-full audio-dark">
+                    <source src="${escapeHtml(proposal.mp3Url)}" type="audio/mpeg" />
+                    Dein Browser unterstützt diesen Audio-Player nicht.
+                  </audio>
+                </div>
+
+                <!-- Ranking 1 bis 5 -->
+                <div>
+                  <div class="flex items-center justify-between text-[11px] text-zinc-400 mb-2">
+                    <span>1 = Muss nicht sein</span>
+                    <span>5 = Oh, auf jeden Fall!</span>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2">
+                    ${renderRatingButtons(proposal.id, currentRating, 'three_questions')}
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        // 2. HOT ROMANCE DESIGN (Tiefes Schwarz/Bordeaux, Kerzengold & Rosen-Lichtschein)
+        if (proposal.id === 'hot_romans') {
+          return `
+            <article class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#19070D] via-[#2B0B16] to-[#120509] border border-rose-900/60 p-5 sm:p-7 text-rose-50 shadow-lg">
+              <!-- Warmes Kerzenlicht-Glow -->
+              <div aria-hidden="true" class="pointer-events-none absolute -right-10 -top-10 w-48 h-48 rounded-full bg-amber-500/15 blur-2xl"></div>
+              <div aria-hidden="true" class="pointer-events-none absolute -left-8 -bottom-10 w-44 h-44 rounded-full bg-rose-600/20 blur-2xl"></div>
+
+              <div class="relative z-10">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-amber-300 bg-rose-950/80 border border-amber-400/25 px-3 py-1 rounded-full">
+                    <svg class="w-3.5 h-3.5 text-rose-400" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                    </svg>
+                    Midnight Romance
+                  </span>
+
+                  <span class="text-xs font-medium px-3 py-1 rounded-full ${currentRating ? 'bg-amber-400/15 text-amber-200 border border-amber-400/35' : 'bg-rose-950/70 text-rose-300/80 border border-rose-800/50'}">
+                    ${ratingText}
+                  </span>
+                </div>
+
+                <h3 class="font-serif italic text-2xl sm:text-3xl font-semibold text-amber-100 mb-1">
+                  ${escapeHtml(proposal.title)}
+                </h3>
+                <p class="text-xs sm:text-sm text-rose-200/80 mb-5">
+                  ${escapeHtml(proposal.subtitle)}
+                </p>
+
+                <!-- Hörprobe -->
+                <div class="bg-black/35 border border-rose-800/50 rounded-2xl p-3.5 mb-5">
+                  <div class="flex items-center justify-between text-xs text-rose-200/75 mb-2">
+                    <span class="font-medium text-amber-200 flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                      Hörprobe abspielen
+                    </span>
+                    <span>MP3-Vorschau</span>
+                  </div>
+                  <audio controls preload="none" class="w-full audio-dark">
+                    <source src="${escapeHtml(proposal.mp3Url)}" type="audio/mpeg" />
+                    Dein Browser unterstützt diesen Audio-Player nicht.
+                  </audio>
+                </div>
+
+                <!-- Ranking 1 bis 5 -->
+                <div>
+                  <div class="flex items-center justify-between text-[11px] text-rose-200/75 mb-2">
+                    <span>1 = Muss nicht sein</span>
+                    <span>5 = Oh, auf jeden Fall!</span>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2">
+                    ${renderRatingButtons(proposal.id, currentRating, 'hot_romance')}
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        // 3. FERDINAND VON SCHIRACH DESIGN (Reduzierte, sachliche Buch- & Gerichts-Ästhetik)
+        return `
+          <article class="relative overflow-hidden rounded-3xl bg-[#FAF9F6] border border-stone-300 p-5 sm:p-7 text-stone-900 shadow-sm">
+            <!-- Feine redaktionelle Haarlinie oben -->
+            <div aria-hidden="true" class="absolute top-0 inset-x-0 h-1 bg-stone-900"></div>
+
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <span class="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-stone-600 border border-stone-300 px-3 py-1 rounded-lg bg-white">
+                  <span class="font-serif font-bold text-stone-900">§</span>
+                  Literatur · Diskurs
+                </span>
+
+                <span class="text-xs font-medium px-3 py-1 rounded-lg ${currentRating ? 'bg-stone-900 text-white' : 'bg-stone-200/80 text-stone-600'}">
+                  ${ratingText}
+                </span>
+              </div>
+
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-stone-950 tracking-tight mb-1">
+                ${escapeHtml(proposal.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-500 mb-5">
+                ${escapeHtml(proposal.subtitle)}
+              </p>
+
+              <!-- Hörprobe -->
+              <div class="bg-white border border-stone-200 rounded-2xl p-3.5 mb-5">
+                <div class="flex items-center justify-between text-xs text-stone-500 mb-2">
+                  <span class="font-medium text-stone-800 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-stone-800"></span>
+                    Hörprobe abspielen
+                  </span>
+                  <span>MP3-Vorschau</span>
+                </div>
+                <audio controls preload="none" class="w-full audio-light">
+                  <source src="${escapeHtml(proposal.mp3Url)}" type="audio/mpeg" />
+                  Dein Browser unterstützt diesen Audio-Player nicht.
+                </audio>
+              </div>
+
+              <!-- Ranking 1 bis 5 -->
+              <div>
+                <div class="flex items-center justify-between text-[11px] text-stone-500 mb-2">
+                  <span>1 = Muss nicht sein</span>
+                  <span>5 = Oh, auf jeden Fall!</span>
+                </div>
+                <div class="grid grid-cols-5 gap-2">
+                  ${renderRatingButtons(proposal.id, currentRating, 'schirach')}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Sicherstellen, dass immer nur eine Hörprobe gleichzeitig läuft
+      const audioEls = container.querySelectorAll('audio');
+      audioEls.forEach((audio) => {
+        audio.addEventListener('play', () => {
+          audioEls.forEach((other) => {
+            if (other !== audio && !other.paused) {
+              other.pause();
+            }
+          });
+        });
+      });
+    }
+
+    /**
+     * Analysiert den Text einer eigenen Idee und wählt ein passendes,
+     * eigenständiges Buchcover-Design aus, das harmonisch ins Gesamtbild passt.
+     */
+    function resolveIdeaVisualTheme(text) {
+      const lower = text.toLowerCase();
+
+      const rules = [
+        {
+          keywords: ['krimi', 'mord', 'thriller', 'detektiv', 'ermittl', 'polizei', 'kommissar', 'verbrechen', 'akte'],
+          badge: 'Krimi & Spannung',
+          cardClass: 'bg-gradient-to-br from-slate-900 via-slate-800 to-zinc-900 border-slate-700 text-slate-50',
+          badgeClass: 'bg-amber-400/15 text-amber-300 border-amber-400/30',
+          subTextClass: 'text-slate-300',
+          mode: 'three_questions',
+        },
+        {
+          keywords: ['fantasy', 'magie', 'zauber', 'drache', 'elf', 'märchen', 'hexe', 'myth', 'königreich'],
+          badge: 'Fantastische Welten',
+          cardClass: 'bg-gradient-to-br from-[#191533] via-[#27204D] to-[#131026] border-indigo-400/30 text-indigo-50',
+          badgeClass: 'bg-amber-300/15 text-amber-200 border-amber-300/30',
+          subTextClass: 'text-indigo-200/80',
+          mode: 'hot_romance',
+        },
+        {
+          keywords: ['sci-fi', 'weltall', 'sterne', 'raumschiff', 'zukunft', 'galax', 'planet', 'mars', 'mond'],
+          badge: 'Kosmos & Zukunft',
+          cardClass: 'bg-gradient-to-br from-[#0A192F] via-[#112240] to-[#081224] border-sky-400/30 text-sky-50',
+          badgeClass: 'bg-sky-400/15 text-sky-200 border-sky-400/30',
+          subTextClass: 'text-sky-200/80',
+          mode: 'three_questions',
+        },
+        {
+          keywords: ['liebe', 'romantik', 'herz', 'kuss', 'hochzeit', 'gefühl', 'leidenschaft', 'romance'],
+          badge: 'Herz & Emotion',
+          cardClass: 'bg-gradient-to-br from-[#2B1019] via-[#3D1623] to-[#1F0B12] border-rose-300/30 text-rose-50',
+          badgeClass: 'bg-rose-400/15 text-rose-200 border-rose-300/30',
+          subTextClass: 'text-rose-200/80',
+          mode: 'hot_romance',
+        },
+        {
+          keywords: ['winter', 'weihnacht', 'advent', 'schnee', 'kamin', 'gemütlich', 'dezember', 'plätzchen'],
+          badge: 'Winter & Kerzenschein',
+          cardClass: 'bg-gradient-to-br from-pine-900 via-pine-800 to-[#14291E] border-gold-400/40 text-cream-50',
+          badgeClass: 'bg-gold-400/20 text-gold-300 border-gold-400/35',
+          subTextClass: 'text-cream-200/85',
+          mode: 'hot_romance',
+        },
+        {
+          keywords: ['klassiker', 'geschichte', 'histor', 'roman', 'biografie', 'philosoph', 'literatur', 'kunst'],
+          badge: 'Literatur & Zeitgeist',
+          cardClass: 'bg-[#FBF9F4] border-amber-800/25 text-stone-900',
+          badgeClass: 'bg-amber-900/10 text-amber-900 border-amber-800/20',
+          subTextClass: 'text-stone-600',
+          mode: 'schirach',
+        },
+        {
+          keywords: ['humor', 'lustig', 'comedy', 'satire', 'lachen', 'komödie', 'witz'],
+          badge: 'Humor & Leichtigkeit',
+          cardClass: 'bg-gradient-to-br from-[#FFFDF8] via-[#FBF3E4] to-[#F5E7CE] border-amber-400/50 text-pine-900',
+          badgeClass: 'bg-amber-500/15 text-amber-800 border-amber-500/30',
+          subTextClass: 'text-stone-600',
+          mode: 'default',
+        },
+      ];
+
+      for (const rule of rules) {
+        if (rule.keywords.some((kw) => lower.includes(kw))) {
+          return rule;
+        }
+      }
+
+      // Deterministischer Hash für individuelle, harmonische Fallback-Paletten
+      let hash = 0;
+      for (let i = 0; i < text.length; i++) {
+        hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+      }
+
+      const fallbacks = [
+        {
+          badge: 'Persönlicher Wunsch · Edition I',
+          cardClass: 'bg-gradient-to-br from-[#FBF8F1] to-[#EFE6D5] border-gold-500/40 text-pine-900',
+          badgeClass: 'bg-pine-800/10 text-pine-800 border-pine-800/20',
+          subTextClass: 'text-stone-600',
+          mode: 'default',
+        },
+        {
+          badge: 'Persönlicher Wunsch · Edition II',
+          cardClass: 'bg-gradient-to-br from-[#173024] to-[#214232] border-gold-400/35 text-cream-50',
+          badgeClass: 'bg-gold-400/20 text-gold-300 border-gold-400/35',
+          subTextClass: 'text-cream-200/80',
+          mode: 'hot_romance',
+        },
+        {
+          badge: 'Persönlicher Wunsch · Edition III',
+          cardClass: 'bg-[#FAF8F5] border-stone-300 text-stone-900',
+          badgeClass: 'bg-stone-900/10 text-stone-800 border-stone-300',
+          subTextClass: 'text-stone-600',
+          mode: 'schirach',
+        },
+      ];
+
+      return fallbacks[hash % fallbacks.length];
+    }
+
+    function renderIdeaCards() {
+      const listEl = document.getElementById('ideas-list');
+      if (!listEl) return;
+
+      if (state.ideas.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-3xl border border-dashed border-cream-300 bg-cream-100/60 p-6 text-center text-xs sm:text-sm text-stone-500">
+            Noch keine eigene Idee hinzugefügt – trag oben deinen ersten Wunsch ein!
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.ideas.map((idea) => {
+        const theme = resolveIdeaVisualTheme(idea.text);
+        const currentRating = Number(idea.rating) || 0;
+        const ratingText = currentRating
+          ? `${currentRating}/5 · ${RATING_LABELS[currentRating]}`
+          : 'Noch nicht bewertet';
+
+        return `
+          <article class="relative overflow-hidden rounded-3xl border p-5 sm:p-7 shadow-sm transition-all ${theme.cardClass}">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider border px-3 py-1 rounded-full ${theme.badgeClass}">
+                ${escapeHtml(theme.badge)}
+              </span>
+
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-medium opacity-85">
+                  ${ratingText}
+                </span>
+                <button
+                  type="button"
+                  data-delete-idea="${escapeHtml(idea.id)}"
+                  aria-label="Idee entfernen"
+                  title="Diese Idee entfernen"
+                  class="min-w-[34px] min-h-[34px] rounded-xl flex items-center justify-center opacity-70 hover:opacity-100 hover:bg-black/10 transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <h4 class="font-serif text-xl sm:text-2xl font-semibold leading-snug mb-1.5">
+              ${escapeHtml(idea.text)}
+            </h4>
+            <p class="text-xs sm:text-sm mb-5 ${theme.subTextClass}">
+              Eigener Vorschlag für den Adventskalender 2027 · Dauerhaft gespeichert
+            </p>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] opacity-75 mb-2">
+                <span>1 = Muss nicht sein</span>
+                <span>5 = Oh, auf jeden Fall!</span>
+              </div>
+              <div class="grid grid-cols-5 gap-2">
+                ${renderRatingButtons(`idea:${idea.id}`, currentRating, theme.mode)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateSummaryIndicators() {
+      const ratedProposalsCount = PROPOSALS.filter((p) => Number(state.ratings[p.id]) > 0).length;
+      const ideasCount = state.ideas.length;
+
+      const hintEl = document.getElementById('saved-summary-hint');
+      const statusBadge = document.getElementById('status-badge-2027');
+
+      if (hintEl) {
+        const parts = [];
+        if (ratedProposalsCount > 0) {
+          parts.push(`${ratedProposalsCount}/${PROPOSALS.length} Vorschläge bewertet`);
+        }
+        if (ideasCount > 0) {
+          parts.push(`${ideasCount} ${ideasCount === 1 ? 'eigene Idee' : 'eigene Ideen'}`);
+        }
+        hintEl.textContent = parts.length > 0
+          ? parts.join(' · ')
+          : '3 Hörproben & Brainstorming verfügbar';
+      }
+
+      if (statusBadge && (ratedProposalsCount > 0 || ideasCount > 0)) {
+        statusBadge.textContent = 'Stimmen & Ideen gespeichert';
+      }
+    }
+
+    function initModalAndVoting() {
+      const modal = document.getElementById('voting-modal');
+      const openBtn = document.getElementById('open-modal-btn');
+      const closeBtn = document.getElementById('close-modal-btn');
+      const doneBtn = document.getElementById('done-modal-btn');
+      const ideaForm = document.getElementById('idea-form');
+      const ideaInput = document.getElementById('idea-input');
+      const copyBtn = document.getElementById('copy-summary-btn');
+      const copyLabel = document.getElementById('copy-summary-label');
+
+      function openModal() {
+        renderProposalCards();
+        renderIdeaCards();
+        if (modal) modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        // Laufende Hörproben beim Schließen anhalten
+        modal.querySelectorAll('audio').forEach((audio) => {
+          if (!audio.paused) audio.pause();
+        });
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+        updateSummaryIndicators();
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (doneBtn) doneBtn.addEventListener('click', closeModal);
+
+      // Klick auf den abgedunkelten Hintergrund schließt das Pop-up
+      if (modal) {
+        modal.addEventListener('click', (event) => {
+          if (event.target === modal) {
+            closeModal();
+          }
+        });
+      }
+
+      // Escape-Taste schließt das Modal
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // Delegierte Klick-Handler für Bewertungen (1–5) und Löschen eigener Ideen
+      if (modal) {
+        modal.addEventListener('click', (event) => {
+          const rateBtn = event.target.closest('button[data-rate-target]');
+          if (rateBtn) {
+            const target = rateBtn.dataset.rateTarget;
+            const score = Number(rateBtn.dataset.score);
+
+            if (target.startsWith('idea:')) {
+              const ideaId = target.slice(5);
+              const found = state.ideas.find((item) => item.id === ideaId);
+              if (found) {
+                found.rating = found.rating === score ? 0 : score;
+                saveIdeas();
+                renderIdeaCards();
+                updateSummaryIndicators();
+              }
+            } else {
+              state.ratings[target] = state.ratings[target] === score ? 0 : score;
+              saveRatings();
+              renderProposalCards();
+              updateSummaryIndicators();
+            }
+            return;
+          }
+
+          const deleteBtn = event.target.closest('button[data-delete-idea]');
+          if (deleteBtn) {
+            const ideaId = deleteBtn.dataset.deleteIdea;
+            state.ideas = state.ideas.filter((item) => item.id !== ideaId);
+            saveIdeas();
+            renderIdeaCards();
+            updateSummaryIndicators();
+          }
+        });
+      }
+
+      // Neue eigene Idee hinzufügen
+      if (ideaForm && ideaInput) {
+        ideaForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const rawText = ideaInput.value.trim();
+          if (!rawText) return;
+
+          state.ideas.unshift({
+            id: `idea_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            text: rawText,
+            rating: 0,
+            createdAt: Date.now(),
+          });
+
+          saveIdeas();
+          ideaInput.value = '';
+          renderIdeaCards();
+          updateSummaryIndicators();
+        });
+      }
+
+      // Auswahl als Text in die Zwischenablage kopieren (kompatibel mit iFrames)
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', () => {
+          const lines = ['Adventskalender 2027 – Meine Bewertung & Ideen:', ''];
+          PROPOSALS.forEach((p) => {
+            const r = Number(state.ratings[p.id]) || 0;
+            lines.push(`• ${p.title}: ${r ? `${r}/5 (${RATING_LABELS[r]})` : 'noch offen'}`);
+          });
+
+          if (state.ideas.length > 0) {
+            lines.push('', 'Eigene Ideen:');
+            state.ideas.forEach((idea) => {
+              const r = Number(idea.rating) || 0;
+              lines.push(`• ${idea.text}${r ? ` – ${r}/5 (${RATING_LABELS[r]})` : ''}`);
+            });
+          }
+
+          const summaryText = lines.join('\n');
+          const tempArea = document.createElement('textarea');
+          tempArea.value = summaryText;
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+
+          try {
+            document.execCommand('copy');
+            copyLabel.textContent = 'Kopiert!';
+            setTimeout(() => {
+              copyLabel.textContent = 'Auswahl kopieren';
+            }, 2200);
+          } catch (err) {
+            console.warn('Kopieren fehlgeschlagen:', err);
+          } finally {
+            document.body.removeChild(tempArea);
+          }
+        });
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. DEZENTE SCHNEE- / LICHTPUNKTE IM HINTERGRUND
+     * =========================================================================
+     */
+    function initSnowflakes() {
+      const container = document.getElementById('snow-container');
+      if (!container) return;
+
+      const count = 22;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        const size = 3 + Math.random() * 4;
+        flake.style.width = `${size.toFixed(1)}px`;
+        flake.style.height = `${size.toFixed(1)}px`;
+        flake.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        flake.style.animationDuration = `${(12 + Math.random() * 14).toFixed(1)}s`;
+        flake.style.animationDelay = `${(-Math.random() * 20).toFixed(1)}s`;
+        container.appendChild(flake);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. INITIALISIERUNG BEIM LADEN DER SEITE
+     * =========================================================================
+     */
+    function bootstrapApp() {
+      loadPersistentState();
+      initSnowflakes();
+      initAuth();
+      initScrollSuction();
+      initLinksAndUnlockTimer();
+      initModalAndVoting();
+      updateSummaryIndicators();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+  </script>
+</body>
+</html>
